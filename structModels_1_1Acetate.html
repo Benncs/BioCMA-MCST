@@ -241,8 +241,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:ac8ac8a928e14a156a380c3d6c79c8a87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distribute the available uptake fluxes over the four reactions.  <br /></td></tr>
 <tr class="memitem:a410b85c009e82c146cbb7548f45697aa" id="r_a410b85c009e82c146cbb7548f45697aa"><td class="memItemLeft" align="right" valign="top">static std::array&lt; std::string_view, <a class="el" href="#a6085b0e40bbdf9a56a699d44062dd644">Self::n_var</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a410b85c009e82c146cbb7548f45697aa">names</a> ()</td></tr>
 <tr class="memitem:a65af484bb077f6e291bb82eb00ebe6d0" id="r_a65af484bb077f6e291bb82eb00ebe6d0"><td class="memItemLeft" align="right" valign="top">static std::array&lt; std::string_view, <a class="el" href="#abd8c7605f3c0e20c396753147a06c950">Self::n_c</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65af484bb077f6e291bb82eb00ebe6d0">species</a> ()</td></tr>
-<tr class="memitem:ae1bf1a40f5c6c70e90e321717ee5e967" id="r_ae1bf1a40f5c6c70e90e321717ee5e967"><td class="memItemLeft" align="right" valign="top">static KOKKOS_INLINE_FUNCTION <a class="el" href="#a85acc66fd68f212916a4f8b1778f1627">uptake_rates</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1bf1a40f5c6c70e90e321717ee5e967">uptake</a> (const <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> c_s, const <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> c_o2, const <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> c_ac, const <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> <a class="el" href="#aa1fa524f95aa637df217a32c9d8397b7aeae17837675ab72960a5c64d5ba1cca2">a_max</a>, const <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> <a class="el" href="#aa1fa524f95aa637df217a32c9d8397b7a2fa47f7c65fec19cc163b195725e3844">length</a>, const <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> d_t)</td></tr>
-<tr class="memdesc:ae1bf1a40f5c6c70e90e321717ee5e967"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structModels_1_1Uptake.html">Uptake</a> potentials of one cell [kg/s], indexed by species.  <br /></td></tr>
+<tr class="memitem:a82ff6db39ccc22f75610ffabfd139911" id="r_a82ff6db39ccc22f75610ffabfd139911"><td class="memItemLeft" align="right" valign="top">static KOKKOS_INLINE_FUNCTION <a class="el" href="#a85acc66fd68f212916a4f8b1778f1627">uptake_rates</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82ff6db39ccc22f75610ffabfd139911">uptake</a> (<a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> c_s, <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> c_o2, <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> c_ac, <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> <a class="el" href="#aa1fa524f95aa637df217a32c9d8397b7aeae17837675ab72960a5c64d5ba1cca2">a_max</a>, <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> <a class="el" href="#aa1fa524f95aa637df217a32c9d8397b7a2fa47f7c65fec19cc163b195725e3844">length</a>, <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> d_t)</td></tr>
+<tr class="memdesc:a82ff6db39ccc22f75610ffabfd139911"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structModels_1_1Uptake.html">Uptake</a> potentials of one cell [kg/s], indexed by species.  <br /></td></tr>
 <tr class="memitem:a8c52994ff7bc58e3b8b05ed40541f468" id="r_a8c52994ff7bc58e3b8b05ed40541f468"><td class="memItemLeft" align="right" valign="top">static KOKKOS_INLINE_FUNCTION <a class="el" href="#aa813cd71de7be75595428b636aaeeffb">reaction_rates</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c52994ff7bc58e3b8b05ed40541f468">metabolism</a> (const <a class="el" href="#a85acc66fd68f212916a4f8b1778f1627">uptake_rates</a> &amp;phi, const <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> nu_p)</td></tr>
 <tr class="memdesc:a8c52994ff7bc58e3b8b05ed40541f468"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="#a8c52994ff7bc58e3b8b05ed40541f468" title="metabolism().">metabolism()</a>.  <br /></td></tr>
 <tr class="memitem:ae84c07cf9c25b5d7a6b1bf6d5ca4e594" id="r_ae84c07cf9c25b5d7a6b1bf6d5ca4e594"><td class="memItemLeft" align="right" valign="top">static KOKKOS_INLINE_FUNCTION void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae84c07cf9c25b5d7a6b1bf6d5ca4e594">init</a> (const <a class="el" href="namespaceMC.html#a7e53098724df8c06b90824f1567f6bc5">MC::pool_type</a> &amp;random_pool, std::size_t idx, const <a class="el" href="#a649f5eeaf49d87b47de15272329238a3">SelfParticle</a> &amp;arr)</td></tr>
@@ -256,11 +256,13 @@ Static Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:aa0caab941296c833a865b81706a77dc9" id="r_aa0caab941296c833a865b81706a77dc9"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0caab941296c833a865b81706a77dc9">a_max_m</a> = 2e-6 / 3600.</td></tr>
-<tr class="memitem:a2b761b05bb73e9b1309ce0221427eba0" id="r_a2b761b05bb73e9b1309ce0221427eba0"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b761b05bb73e9b1309ce0221427eba0">l_max_m</a> = 2e-6</td></tr>
+<tr class="memitem:a2b761b05bb73e9b1309ce0221427eba0" id="r_a2b761b05bb73e9b1309ce0221427eba0"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b761b05bb73e9b1309ce0221427eba0">l_max_m</a> = 4.69e-6</td></tr>
 <tr class="memitem:a7e6d4aad21fe26e842163e61c7abff8e" id="r_a7e6d4aad21fe26e842163e61c7abff8e"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e6d4aad21fe26e842163e61c7abff8e">l_min_m</a> = <a class="el" href="#a2b761b05bb73e9b1309ce0221427eba0">l_max_m</a> / 2.</td></tr>
 <tr class="memitem:ae425e370d5451c893268a855beaf528e" id="r_ae425e370d5451c893268a855beaf528e"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae425e370d5451c893268a855beaf528e">d_m</a> = 0.6e-6</td></tr>
 <tr class="memitem:ab08977ab19f00f9a6c4d0c2dd0fb0512" id="r_ab08977ab19f00f9a6c4d0c2dd0fb0512"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab08977ab19f00f9a6c4d0c2dd0fb0512">lin_density</a> = <a class="el" href="namespaceModels.html#ae070357c43b64436202145d812e1e05c">c_linear_density</a>(static_cast&lt;<a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&gt;(1000), <a class="el" href="#ae425e370d5451c893268a855beaf528e">d_m</a>)</td></tr>
+<tr class="memitem:a97a4b9006286bc476d07240697358318" id="r_a97a4b9006286bc476d07240697358318"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97a4b9006286bc476d07240697358318">mass_scale</a> = 1e15F</td></tr>
+<tr class="memdesc:a97a4b9006286bc476d07240697358318"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structModels_1_1Monod.html" title="Simplified Monod model for glucose consumption and biomass growth.">Monod</a> affinity constants [kg/m^3].  <br /></td></tr>
+<tr class="memitem:a67d6a8b681a0f1f0e92f7999e122d7b5" id="r_a67d6a8b681a0f1f0e92f7999e122d7b5"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67d6a8b681a0f1f0e92f7999e122d7b5">lin_density_pg</a> = <a class="el" href="#ab08977ab19f00f9a6c4d0c2dd0fb0512">lin_density</a> * <a class="el" href="#a97a4b9006286bc476d07240697358318">mass_scale</a></td></tr>
 <tr class="memitem:a11a0a31650904ac9654cd5113579192e" id="r_a11a0a31650904ac9654cd5113579192e"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11a0a31650904ac9654cd5113579192e">k_s</a> = 1e-3</td></tr>
 <tr class="memdesc:a11a0a31650904ac9654cd5113579192e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structModels_1_1Monod.html" title="Simplified Monod model for glucose consumption and biomass growth.">Monod</a> affinity constants [kg/m^3].  <br /></td></tr>
 <tr class="memitem:a7fcadd4493f129db3966385389591119" id="r_a7fcadd4493f129db3966385389591119"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7fcadd4493f129db3966385389591119">k_o</a> = 1e-5</td></tr>
@@ -300,7 +302,12 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a5e8a699ca75defde24c5a5c711d50897" id="r_a5e8a699ca75defde24c5a5c711d50897"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e8a699ca75defde24c5a5c711d50897">f_o2_max</a> = 1.2</td></tr>
 <tr class="memitem:a7ea78aa59e69af0c057909d5ea7dafc9" id="r_a7ea78aa59e69af0c057909d5ea7dafc9"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ea78aa59e69af0c057909d5ea7dafc9">f_ac_max</a> = 1. / 3.</td></tr>
 <tr class="memdesc:a7ea78aa59e69af0c057909d5ea7dafc9"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structModels_1_1Acetate.html" title="Acetate model with explicit oxygen limitation.">Acetate</a> uptake capacity relative to the glucose one.  <br /></td></tr>
-<tr class="memitem:a1408340cf4feb9ddd9c6ac07d14f21b3" id="r_a1408340cf4feb9ddd9c6ac07d14f21b3"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1408340cf4feb9ddd9c6ac07d14f21b3">phi_s_max</a> = <a class="el" href="#aa0caab941296c833a865b81706a77dc9">a_max_m</a> * <a class="el" href="#ab08977ab19f00f9a6c4d0c2dd0fb0512">lin_density</a> / <a class="el" href="#a275381a42478535b72fbebc51df25793">y_x_go</a></td></tr>
+<tr class="memitem:aa0caab941296c833a865b81706a77dc9" id="r_aa0caab941296c833a865b81706a77dc9"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0caab941296c833a865b81706a77dc9">a_max_m</a> = <a class="el" href="#a2b761b05bb73e9b1309ce0221427eba0">l_max_m</a> / 3600.</td></tr>
+<tr class="memitem:ae3706168292d42201d2839df8aca388d" id="r_ae3706168292d42201d2839df8aca388d"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3706168292d42201d2839df8aca388d">alpha_pa</a> = 0.45</td></tr>
+<tr class="memitem:a1408340cf4feb9ddd9c6ac07d14f21b3" id="r_a1408340cf4feb9ddd9c6ac07d14f21b3"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1408340cf4feb9ddd9c6ac07d14f21b3">phi_s_max</a></td></tr>
+<tr class="memitem:acfa41f9378e06a61ab9735a1108fb849" id="r_acfa41f9378e06a61ab9735a1108fb849"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acfa41f9378e06a61ab9735a1108fb849">phi_a_max</a> = <a class="el" href="#a1408340cf4feb9ddd9c6ac07d14f21b3">phi_s_max</a> * <a class="el" href="#ae3706168292d42201d2839df8aca388d">alpha_pa</a></td></tr>
+<tr class="memitem:a970ac15fbf080f701851e1572f1b03ca" id="r_a970ac15fbf080f701851e1572f1b03ca"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a970ac15fbf080f701851e1572f1b03ca">phi_s_max_pg</a> = <a class="el" href="#a1408340cf4feb9ddd9c6ac07d14f21b3">phi_s_max</a> * <a class="el" href="#a97a4b9006286bc476d07240697358318">mass_scale</a></td></tr>
+<tr class="memitem:a53bf95c8c8a29a551a464d16eb7f3632" id="r_a53bf95c8c8a29a551a464d16eb7f3632"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53bf95c8c8a29a551a464d16eb7f3632">phi_a_max_pg</a> = <a class="el" href="#acfa41f9378e06a61ab9735a1108fb849">phi_a_max</a> * <a class="el" href="#a97a4b9006286bc476d07240697358318">mass_scale</a></td></tr>
 <tr class="memitem:a23fe076d0994b1f796899c5bdd234752" id="r_a23fe076d0994b1f796899c5bdd234752"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a23fe076d0994b1f796899c5bdd234752">x_c_max</a> = 30.</td></tr>
 <tr class="memitem:a1da0dc718ca0d8eee8fea1e0c5c50673" id="r_a1da0dc718ca0d8eee8fea1e0c5c50673"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1da0dc718ca0d8eee8fea1e0c5c50673">f_pos</a> = 2.</td></tr>
 <tr class="memdesc:a1da0dc718ca0d8eee8fea1e0c5c50673"><td class="mdescLeft">&#160;</td><td class="mdescRight">One explicit step removes at most 1/f_pos of the local concentration.  <br /></td></tr>
@@ -1378,8 +1385,8 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
-<a id="ae1bf1a40f5c6c70e90e321717ee5e967" name="ae1bf1a40f5c6c70e90e321717ee5e967"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae1bf1a40f5c6c70e90e321717ee5e967">&#9670;&#160;</a></span>uptake()</h2>
+<a id="a82ff6db39ccc22f75610ffabfd139911" name="a82ff6db39ccc22f75610ffabfd139911"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82ff6db39ccc22f75610ffabfd139911">&#9670;&#160;</a></span>uptake()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1390,32 +1397,32 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="memname">KOKKOS_INLINE_FUNCTION <a class="el" href="#a85acc66fd68f212916a4f8b1778f1627">Acetate::uptake_rates</a> Models::Acetate::uptake </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a></td>          <td class="paramname"><span class="paramname"><em>c_s</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a></td>          <td class="paramname"><span class="paramname"><em>c_s</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a></td>          <td class="paramname"><span class="paramname"><em>c_o2</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a></td>          <td class="paramname"><span class="paramname"><em>c_o2</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a></td>          <td class="paramname"><span class="paramname"><em>c_ac</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a></td>          <td class="paramname"><span class="paramname"><em>c_ac</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a></td>          <td class="paramname"><span class="paramname"><em>a_max</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a></td>          <td class="paramname"><span class="paramname"><em>a_max</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a></td>          <td class="paramname"><span class="paramname"><em>length</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a></td>          <td class="paramname"><span class="paramname"><em>length</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a></td>          <td class="paramname"><span class="paramname"><em>d_t</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a></td>          <td class="paramname"><span class="paramname"><em>d_t</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -1439,12 +1446,12 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="structModels_1_1Acetate_ae1bf1a40f5c6c70e90e321717ee5e967_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="structModels_1_1Acetate_a82ff6db39ccc22f75610ffabfd139911_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structModels_1_1Acetate_ae1bf1a40f5c6c70e90e321717ee5e967_icgraph.svg" width="384" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structModels_1_1Acetate_a82ff6db39ccc22f75610ffabfd139911_icgraph.svg" width="384" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1457,7 +1464,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> Models::Acetate::a_max_m = 2e-6 / 3600.</td>
+          <td class="memname">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> Models::Acetate::a_max_m = <a class="el" href="#a2b761b05bb73e9b1309ce0221427eba0">l_max_m</a> / 3600.</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1476,6 +1483,20 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 <p>Lowest admissible growth capacity [m/s]. a_p has to stay <em>strictly</em> positive: it is the only thing that lets a starved lineage grow again, and log(a_p) is taken at every division. </p>
+
+</div>
+</div>
+<a id="ae3706168292d42201d2839df8aca388d" name="ae3706168292d42201d2839df8aca388d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3706168292d42201d2839df8aca388d">&#9670;&#160;</a></span>alpha_pa</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> Models::Acetate::alpha_pa = 0.45</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -1710,8 +1731,8 @@ Here is the caller graph for this function:</div>
 <b>Initial value:</b><div class="fragment"><div class="line">= <a class="code hl_struct" href="structMC_1_1Distributions_1_1TruncatedNormal.html">MC::Distributions::TruncatedNormal&lt;FloatType&gt;</a>(</div>
 <div class="line">        <a class="code hl_variable" href="#a2b761b05bb73e9b1309ce0221427eba0">l_max_m</a> * 0.75, <a class="code hl_variable" href="#a2b761b05bb73e9b1309ce0221427eba0">l_max_m</a> / 10., 0.7 * <a class="code hl_variable" href="#a7e6d4aad21fe26e842163e61c7abff8e">l_min_m</a>, <a class="code hl_variable" href="#a2b761b05bb73e9b1309ce0221427eba0">l_max_m</a> * 1.3)</div>
 <div class="ttc" id="astructMC_1_1Distributions_1_1TruncatedNormal_html"><div class="ttname"><a href="structMC_1_1Distributions_1_1TruncatedNormal.html">MC::Distributions::TruncatedNormal</a></div><div class="ttdoc">Represents a TruncatedNormal (Gaussian) probability distribution.</div><div class="ttdef"><b>Definition</b> prng_extension.hpp:354</div></div>
-<div class="ttc" id="astructModels_1_1Acetate_html_a2b761b05bb73e9b1309ce0221427eba0"><div class="ttname"><a href="#a2b761b05bb73e9b1309ce0221427eba0">Models::Acetate::l_max_m</a></div><div class="ttdeci">MODEL_CONSTANT FloatType l_max_m</div><div class="ttdef"><b>Definition</b> acetate.hpp:171</div></div>
-<div class="ttc" id="astructModels_1_1Acetate_html_a7e6d4aad21fe26e842163e61c7abff8e"><div class="ttname"><a href="#a7e6d4aad21fe26e842163e61c7abff8e">Models::Acetate::l_min_m</a></div><div class="ttdeci">MODEL_CONSTANT FloatType l_min_m</div><div class="ttdef"><b>Definition</b> acetate.hpp:172</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_a2b761b05bb73e9b1309ce0221427eba0"><div class="ttname"><a href="#a2b761b05bb73e9b1309ce0221427eba0">Models::Acetate::l_max_m</a></div><div class="ttdeci">MODEL_CONSTANT FloatType l_max_m</div><div class="ttdef"><b>Definition</b> acetate.hpp:172</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_a7e6d4aad21fe26e842163e61c7abff8e"><div class="ttname"><a href="#a7e6d4aad21fe26e842163e61c7abff8e">Models::Acetate::l_min_m</a></div><div class="ttdeci">MODEL_CONSTANT FloatType l_min_m</div><div class="ttdef"><b>Definition</b> acetate.hpp:173</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1727,7 +1748,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">= <a class="code hl_struct" href="structMC_1_1Distributions_1_1TruncatedNormal.html">MC::Distributions::TruncatedNormal&lt;FloatType&gt;</a>(</div>
-<div class="line">            <a class="code hl_variable" href="#a2b761b05bb73e9b1309ce0221427eba0">l_max_m</a>, <a class="code hl_variable" href="#a2b761b05bb73e9b1309ce0221427eba0">l_max_m</a> / 10., <a class="code hl_variable" href="#a2b761b05bb73e9b1309ce0221427eba0">l_max_m</a> * 0.7, 1.3 * <a class="code hl_variable" href="#a2b761b05bb73e9b1309ce0221427eba0">l_max_m</a>)</div>
+<div class="line">            <a class="code hl_variable" href="#a2b761b05bb73e9b1309ce0221427eba0">l_max_m</a>, 5.15751878329e-7, 0, 1)</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1738,7 +1759,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> Models::Acetate::l_max_m = 2e-6</td>
+          <td class="memname">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> Models::Acetate::l_max_m = 4.69e-6</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1770,6 +1791,36 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a67d6a8b681a0f1f0e92f7999e122d7b5" name="a67d6a8b681a0f1f0e92f7999e122d7b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67d6a8b681a0f1f0e92f7999e122d7b5">&#9670;&#160;</a></span>lin_density_pg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> Models::Acetate::lin_density_pg = <a class="el" href="#ab08977ab19f00f9a6c4d0c2dd0fb0512">lin_density</a> * <a class="el" href="#a97a4b9006286bc476d07240697358318">mass_scale</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a97a4b9006286bc476d07240697358318" name="a97a4b9006286bc476d07240697358318"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97a4b9006286bc476d07240697358318">&#9670;&#160;</a></span>mass_scale</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> Models::Acetate::mass_scale = 1e15F</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structModels_1_1Monod.html" title="Simplified Monod model for glucose consumption and biomass growth.">Monod</a> affinity constants [kg/m^3]. </p>
 
 </div>
 </div>
@@ -1841,6 +1892,34 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="acfa41f9378e06a61ab9735a1108fb849" name="acfa41f9378e06a61ab9735a1108fb849"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfa41f9378e06a61ab9735a1108fb849">&#9670;&#160;</a></span>phi_a_max</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> Models::Acetate::phi_a_max = <a class="el" href="#a1408340cf4feb9ddd9c6ac07d14f21b3">phi_s_max</a> * <a class="el" href="#ae3706168292d42201d2839df8aca388d">alpha_pa</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a53bf95c8c8a29a551a464d16eb7f3632" name="a53bf95c8c8a29a551a464d16eb7f3632"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53bf95c8c8a29a551a464d16eb7f3632">&#9670;&#160;</a></span>phi_a_max_pg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> Models::Acetate::phi_a_max_pg = <a class="el" href="#acfa41f9378e06a61ab9735a1108fb849">phi_a_max</a> * <a class="el" href="#a97a4b9006286bc476d07240697358318">mass_scale</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a1408340cf4feb9ddd9c6ac07d14f21b3" name="a1408340cf4feb9ddd9c6ac07d14f21b3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1408340cf4feb9ddd9c6ac07d14f21b3">&#9670;&#160;</a></span>phi_s_max</h2>
 
@@ -1848,7 +1927,29 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> Models::Acetate::phi_s_max = <a class="el" href="#aa0caab941296c833a865b81706a77dc9">a_max_m</a> * <a class="el" href="#ab08977ab19f00f9a6c4d0c2dd0fb0512">lin_density</a> / <a class="el" href="#a275381a42478535b72fbebc51df25793">y_x_go</a></td>
+          <td class="memname">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> Models::Acetate::phi_s_max</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">= <a class="code hl_variable" href="#ab08977ab19f00f9a6c4d0c2dd0fb0512">lin_density</a> * <a class="code hl_variable" href="#aa0caab941296c833a865b81706a77dc9">a_max_m</a></div>
+<div class="line">          / (<a class="code hl_variable" href="#a275381a42478535b72fbebc51df25793">y_x_go</a></div>
+<div class="line">             + <a class="code hl_variable" href="#ae3706168292d42201d2839df8aca388d">alpha_pa</a> * <a class="code hl_variable" href="#affe613615af6cc37fb405fab4aba980d">y_x_ao</a>)</div>
+<div class="ttc" id="astructModels_1_1Acetate_html_a275381a42478535b72fbebc51df25793"><div class="ttname"><a href="#a275381a42478535b72fbebc51df25793">Models::Acetate::y_x_go</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_x_go</div><div class="ttdoc">gX/gS</div><div class="ttdef"><b>Definition</b> acetate.hpp:190</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_aa0caab941296c833a865b81706a77dc9"><div class="ttname"><a href="#aa0caab941296c833a865b81706a77dc9">Models::Acetate::a_max_m</a></div><div class="ttdeci">MODEL_CONSTANT FloatType a_max_m</div><div class="ttdef"><b>Definition</b> acetate.hpp:286</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_ab08977ab19f00f9a6c4d0c2dd0fb0512"><div class="ttname"><a href="#ab08977ab19f00f9a6c4d0c2dd0fb0512">Models::Acetate::lin_density</a></div><div class="ttdeci">MODEL_CONSTANT FloatType lin_density</div><div class="ttdef"><b>Definition</b> acetate.hpp:176</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_ae3706168292d42201d2839df8aca388d"><div class="ttname"><a href="#ae3706168292d42201d2839df8aca388d">Models::Acetate::alpha_pa</a></div><div class="ttdeci">MODEL_CONSTANT FloatType alpha_pa</div><div class="ttdef"><b>Definition</b> acetate.hpp:287</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_affe613615af6cc37fb405fab4aba980d"><div class="ttname"><a href="#affe613615af6cc37fb405fab4aba980d">Models::Acetate::y_x_ao</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_x_ao</div><div class="ttdoc">gX/gAc</div><div class="ttdef"><b>Definition</b> acetate.hpp:193</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a970ac15fbf080f701851e1572f1b03ca" name="a970ac15fbf080f701851e1572f1b03ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a970ac15fbf080f701851e1572f1b03ca">&#9670;&#160;</a></span>phi_s_max_pg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MODEL_CONSTANT <a class="el" href="#aae57334c5743749c120e532e0fb49568">FloatType</a> Models::Acetate::phi_s_max_pg = <a class="el" href="#a1408340cf4feb9ddd9c6ac07d14f21b3">phi_s_max</a> * <a class="el" href="#a97a4b9006286bc476d07240697358318">mass_scale</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1888,18 +1989,16 @@ Here is the caller graph for this function:</div>
 <div class="line">        { { <a class="code hl_variable" href="#adc42079c2f4d638fd0a4df17313a3f33">y_co2_go</a>, <a class="code hl_variable" href="#a63accbba2a80c712ef2a4fe00a2db863">y_co2_fe</a>, <a class="code hl_variable" href="#ae8bc7f6d71e6e79870c8039276ea82f7">y_co2_ov</a>, <a class="code hl_variable" href="#a8d7699f0863a852a9d91449c60f662b5">y_co2_ao</a> } }, </div>
 <div class="line">        { { <a class="code hl_variable" href="#a275381a42478535b72fbebc51df25793">y_x_go</a>, <a class="code hl_variable" href="#a8b2e2373cfda25748dd4cecee78729bc">y_x_fe</a>, <a class="code hl_variable" href="#a7b067a80e98de343643cbec8002ecfb5">y_x_ov</a>, <a class="code hl_variable" href="#affe613615af6cc37fb405fab4aba980d">y_x_ao</a> } },         </div>
 <div class="line">    } }</div>
-<div class="ttc" id="astructModels_1_1Acetate_html_a275381a42478535b72fbebc51df25793"><div class="ttname"><a href="#a275381a42478535b72fbebc51df25793">Models::Acetate::y_x_go</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_x_go</div><div class="ttdoc">gX/gS</div><div class="ttdef"><b>Definition</b> acetate.hpp:185</div></div>
-<div class="ttc" id="astructModels_1_1Acetate_html_a63accbba2a80c712ef2a4fe00a2db863"><div class="ttname"><a href="#a63accbba2a80c712ef2a4fe00a2db863">Models::Acetate::y_co2_fe</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_co2_fe</div><div class="ttdoc">gCO2/gS</div><div class="ttdef"><b>Definition</b> acetate.hpp:221</div></div>
-<div class="ttc" id="astructModels_1_1Acetate_html_a7b067a80e98de343643cbec8002ecfb5"><div class="ttname"><a href="#a7b067a80e98de343643cbec8002ecfb5">Models::Acetate::y_x_ov</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_x_ov</div><div class="ttdoc">overflow does not grow</div><div class="ttdef"><b>Definition</b> acetate.hpp:187</div></div>
-<div class="ttc" id="astructModels_1_1Acetate_html_a8b1ec6b2ed301e3348e1b25b99b1a724"><div class="ttname"><a href="#a8b1ec6b2ed301e3348e1b25b99b1a724">Models::Acetate::y_o2_ao</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_o2_ao</div><div class="ttdoc">gO2/gAc</div><div class="ttdef"><b>Definition</b> acetate.hpp:196</div></div>
-<div class="ttc" id="astructModels_1_1Acetate_html_a8b2e2373cfda25748dd4cecee78729bc"><div class="ttname"><a href="#a8b2e2373cfda25748dd4cecee78729bc">Models::Acetate::y_x_fe</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_x_fe</div><div class="ttdoc">gX/gS</div><div class="ttdef"><b>Definition</b> acetate.hpp:186</div></div>
-<div class="ttc" id="astructModels_1_1Acetate_html_a8d7699f0863a852a9d91449c60f662b5"><div class="ttname"><a href="#a8d7699f0863a852a9d91449c60f662b5">Models::Acetate::y_co2_ao</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_co2_ao</div><div class="ttdoc">gCO2/gAc</div><div class="ttdef"><b>Definition</b> acetate.hpp:217</div></div>
-<div class="ttc" id="astructModels_1_1Acetate_html_ad0b6cfc4f5a78aebd208c0562704c05c"><div class="ttname"><a href="#ad0b6cfc4f5a78aebd208c0562704c05c">Models::Acetate::y_o2_go</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_o2_go</div><div class="ttdoc">gO2/gS, 0.384</div><div class="ttdef"><b>Definition</b> acetate.hpp:191</div></div>
-<div class="ttc" id="astructModels_1_1Acetate_html_adc42079c2f4d638fd0a4df17313a3f33"><div class="ttname"><a href="#adc42079c2f4d638fd0a4df17313a3f33">Models::Acetate::y_co2_go</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_co2_go</div><div class="ttdoc">gCO2/gS</div><div class="ttdef"><b>Definition</b> acetate.hpp:213</div></div>
-<div class="ttc" id="astructModels_1_1Acetate_html_ae8bc7f6d71e6e79870c8039276ea82f7"><div class="ttname"><a href="#ae8bc7f6d71e6e79870c8039276ea82f7">Models::Acetate::y_co2_ov</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_co2_ov</div><div class="ttdoc">gCO2/gS (no growth: y_x = 0)</div><div class="ttdef"><b>Definition</b> acetate.hpp:225</div></div>
-<div class="ttc" id="astructModels_1_1Acetate_html_af27e1da2c7f7e9df63094f687b9b55b9"><div class="ttname"><a href="#af27e1da2c7f7e9df63094f687b9b55b9">Models::Acetate::y_ac_fe</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_ac_fe</div><div class="ttdoc">gAc/gS produced by fermentation, 0.808</div><div class="ttdef"><b>Definition</b> acetate.hpp:202</div></div>
-<div class="ttc" id="astructModels_1_1Acetate_html_afa2970272f6b09ba295c5212781301a1"><div class="ttname"><a href="#afa2970272f6b09ba295c5212781301a1">Models::Acetate::y_ac_ov</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_ac_ov</div><div class="ttdoc">gAc/gS produced by overflow. C6H12O6 -&gt; 3 C2H4O2 balances as is, so 1</div><div class="ttdef"><b>Definition</b> acetate.hpp:207</div></div>
-<div class="ttc" id="astructModels_1_1Acetate_html_affe613615af6cc37fb405fab4aba980d"><div class="ttname"><a href="#affe613615af6cc37fb405fab4aba980d">Models::Acetate::y_x_ao</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_x_ao</div><div class="ttdoc">gX/gAc</div><div class="ttdef"><b>Definition</b> acetate.hpp:188</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_a63accbba2a80c712ef2a4fe00a2db863"><div class="ttname"><a href="#a63accbba2a80c712ef2a4fe00a2db863">Models::Acetate::y_co2_fe</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_co2_fe</div><div class="ttdoc">gCO2/gS</div><div class="ttdef"><b>Definition</b> acetate.hpp:226</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_a7b067a80e98de343643cbec8002ecfb5"><div class="ttname"><a href="#a7b067a80e98de343643cbec8002ecfb5">Models::Acetate::y_x_ov</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_x_ov</div><div class="ttdoc">overflow does not grow</div><div class="ttdef"><b>Definition</b> acetate.hpp:192</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_a8b1ec6b2ed301e3348e1b25b99b1a724"><div class="ttname"><a href="#a8b1ec6b2ed301e3348e1b25b99b1a724">Models::Acetate::y_o2_ao</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_o2_ao</div><div class="ttdoc">gO2/gAc</div><div class="ttdef"><b>Definition</b> acetate.hpp:201</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_a8b2e2373cfda25748dd4cecee78729bc"><div class="ttname"><a href="#a8b2e2373cfda25748dd4cecee78729bc">Models::Acetate::y_x_fe</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_x_fe</div><div class="ttdoc">gX/gS</div><div class="ttdef"><b>Definition</b> acetate.hpp:191</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_a8d7699f0863a852a9d91449c60f662b5"><div class="ttname"><a href="#a8d7699f0863a852a9d91449c60f662b5">Models::Acetate::y_co2_ao</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_co2_ao</div><div class="ttdoc">gCO2/gAc</div><div class="ttdef"><b>Definition</b> acetate.hpp:222</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_ad0b6cfc4f5a78aebd208c0562704c05c"><div class="ttname"><a href="#ad0b6cfc4f5a78aebd208c0562704c05c">Models::Acetate::y_o2_go</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_o2_go</div><div class="ttdoc">gO2/gS, 0.384</div><div class="ttdef"><b>Definition</b> acetate.hpp:196</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_adc42079c2f4d638fd0a4df17313a3f33"><div class="ttname"><a href="#adc42079c2f4d638fd0a4df17313a3f33">Models::Acetate::y_co2_go</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_co2_go</div><div class="ttdoc">gCO2/gS</div><div class="ttdef"><b>Definition</b> acetate.hpp:218</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_ae8bc7f6d71e6e79870c8039276ea82f7"><div class="ttname"><a href="#ae8bc7f6d71e6e79870c8039276ea82f7">Models::Acetate::y_co2_ov</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_co2_ov</div><div class="ttdoc">gCO2/gS (no growth: y_x = 0)</div><div class="ttdef"><b>Definition</b> acetate.hpp:230</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_af27e1da2c7f7e9df63094f687b9b55b9"><div class="ttname"><a href="#af27e1da2c7f7e9df63094f687b9b55b9">Models::Acetate::y_ac_fe</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_ac_fe</div><div class="ttdoc">gAc/gS produced by fermentation, 0.808</div><div class="ttdef"><b>Definition</b> acetate.hpp:207</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_afa2970272f6b09ba295c5212781301a1"><div class="ttname"><a href="#afa2970272f6b09ba295c5212781301a1">Models::Acetate::y_ac_ov</a></div><div class="ttdeci">MODEL_CONSTANT FloatType y_ac_ov</div><div class="ttdoc">gAc/gS produced by overflow. C6H12O6 -&gt; 3 C2H4O2 balances as is, so 1</div><div class="ttdef"><b>Definition</b> acetate.hpp:212</div></div>
 </div><!-- fragment --><p>Stoichiometric matrix [g/g of substrate], species x reactions. Columns follow <a class="el" href="#a947cfab603cf7ba4486699523b9382fa" title="Reaction indices.">reaction_index</a>, rows follow <a class="el" href="#a0641bdb73e6a8d4100356e683d5183fb" title="Species indices, O2 has to stay at index 1 (gas/liquid transfer)">species_index</a> then X. Negative = consumed, positive = produced. </p>
 
 </div>
@@ -1934,10 +2033,10 @@ Here is the caller graph for this function:</div>
 <div class="line">        <a class="code hl_function" href="namespaceModels_1_1Stoichiometry.html#ad4ddb18054ea72684ec9dda0ff893c8d">Stoichiometry::y_ac_fer</a>(<a class="code hl_variable" href="namespaceModels_1_1Stoichiometry.html#aac492f2032ea6f4fc5d3b304bc2869a2">Stoichiometry::m_cmol_glucose</a>,</div>
 <div class="line">                                <a class="code hl_variable" href="namespaceModels_1_1Stoichiometry.html#af643e89621999496b1dfb2f0032fa60c">Stoichiometry::gamma_glucose</a>,</div>
 <div class="line">                                <a class="code hl_variable" href="#a8b2e2373cfda25748dd4cecee78729bc">y_x_fe</a>))</div>
-<div class="ttc" id="anamespaceModels_1_1Stoichiometry_html_aac492f2032ea6f4fc5d3b304bc2869a2"><div class="ttname"><a href="namespaceModels_1_1Stoichiometry.html#aac492f2032ea6f4fc5d3b304bc2869a2">Models::Stoichiometry::m_cmol_glucose</a></div><div class="ttdeci">constexpr double m_cmol_glucose</div><div class="ttdoc">C6H12O6, 180/6 [g/Cmol].</div><div class="ttdef"><b>Definition</b> acetate.hpp:35</div></div>
-<div class="ttc" id="anamespaceModels_1_1Stoichiometry_html_ad4ddb18054ea72684ec9dda0ff893c8d"><div class="ttname"><a href="namespaceModels_1_1Stoichiometry.html#ad4ddb18054ea72684ec9dda0ff893c8d">Models::Stoichiometry::y_ac_fer</a></div><div class="ttdeci">constexpr double y_ac_fer(double m_cmol_sub, double gamma_sub, double y_x)</div><div class="ttdoc">sub -&gt; X + Ac + CO2 (+H2O) : gAc per g of substrate</div><div class="ttdef"><b>Definition</b> acetate.hpp:74</div></div>
-<div class="ttc" id="anamespaceModels_1_1Stoichiometry_html_af643e89621999496b1dfb2f0032fa60c"><div class="ttname"><a href="namespaceModels_1_1Stoichiometry.html#af643e89621999496b1dfb2f0032fa60c">Models::Stoichiometry::gamma_glucose</a></div><div class="ttdeci">constexpr double gamma_glucose</div><div class="ttdoc">Degree of reduction per C-mole.</div><div class="ttdef"><b>Definition</b> acetate.hpp:41</div></div>
-<div class="ttc" id="astructModels_1_1Acetate_html_aae57334c5743749c120e532e0fb49568"><div class="ttname"><a href="#aae57334c5743749c120e532e0fb49568">Models::Acetate::FloatType</a></div><div class="ttdeci">float FloatType</div><div class="ttdef"><b>Definition</b> acetate.hpp:105</div></div>
+<div class="ttc" id="anamespaceModels_1_1Stoichiometry_html_aac492f2032ea6f4fc5d3b304bc2869a2"><div class="ttname"><a href="namespaceModels_1_1Stoichiometry.html#aac492f2032ea6f4fc5d3b304bc2869a2">Models::Stoichiometry::m_cmol_glucose</a></div><div class="ttdeci">constexpr double m_cmol_glucose</div><div class="ttdoc">C6H12O6, 180/6 [g/Cmol].</div><div class="ttdef"><b>Definition</b> acetate.hpp:37</div></div>
+<div class="ttc" id="anamespaceModels_1_1Stoichiometry_html_ad4ddb18054ea72684ec9dda0ff893c8d"><div class="ttname"><a href="namespaceModels_1_1Stoichiometry.html#ad4ddb18054ea72684ec9dda0ff893c8d">Models::Stoichiometry::y_ac_fer</a></div><div class="ttdeci">constexpr double y_ac_fer(double m_cmol_sub, double gamma_sub, double y_x)</div><div class="ttdoc">sub -&gt; X + Ac + CO2 (+H2O) : gAc per g of substrate</div><div class="ttdef"><b>Definition</b> acetate.hpp:76</div></div>
+<div class="ttc" id="anamespaceModels_1_1Stoichiometry_html_af643e89621999496b1dfb2f0032fa60c"><div class="ttname"><a href="namespaceModels_1_1Stoichiometry.html#af643e89621999496b1dfb2f0032fa60c">Models::Stoichiometry::gamma_glucose</a></div><div class="ttdeci">constexpr double gamma_glucose</div><div class="ttdoc">Degree of reduction per C-mole.</div><div class="ttdef"><b>Definition</b> acetate.hpp:43</div></div>
+<div class="ttc" id="astructModels_1_1Acetate_html_aae57334c5743749c120e532e0fb49568"><div class="ttname"><a href="#aae57334c5743749c120e532e0fb49568">Models::Acetate::FloatType</a></div><div class="ttdeci">float FloatType</div><div class="ttdef"><b>Definition</b> acetate.hpp:107</div></div>
 </div><!-- fragment -->
 <p>gAc/gS produced by fermentation, 0.808 </p>
 
@@ -1976,8 +2075,8 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">= <span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="#aae57334c5743749c120e532e0fb49568">FloatType</a><span class="keyword">&gt;</span>(</div>
 <div class="line">        <a class="code hl_function" href="namespaceModels_1_1Stoichiometry.html#ad2f96216eebfc8473429b2d74b4d5f8e">Stoichiometry::y_co2</a>(<a class="code hl_variable" href="namespaceModels_1_1Stoichiometry.html#abb0f954ddbd1500205e680b0023f9a04">Stoichiometry::m_cmol_acetate</a>, <a class="code hl_variable" href="#affe613615af6cc37fb405fab4aba980d">y_x_ao</a>, 0))</div>
-<div class="ttc" id="anamespaceModels_1_1Stoichiometry_html_abb0f954ddbd1500205e680b0023f9a04"><div class="ttname"><a href="namespaceModels_1_1Stoichiometry.html#abb0f954ddbd1500205e680b0023f9a04">Models::Stoichiometry::m_cmol_acetate</a></div><div class="ttdeci">constexpr double m_cmol_acetate</div><div class="ttdoc">C2H4O2, 60/2 [g/Cmol].</div><div class="ttdef"><b>Definition</b> acetate.hpp:36</div></div>
-<div class="ttc" id="anamespaceModels_1_1Stoichiometry_html_ad2f96216eebfc8473429b2d74b4d5f8e"><div class="ttname"><a href="namespaceModels_1_1Stoichiometry.html#ad2f96216eebfc8473429b2d74b4d5f8e">Models::Stoichiometry::y_co2</a></div><div class="ttdeci">constexpr double y_co2(double m_cmol_sub, double y_x, double y_ac=0.0)</div><div class="ttdoc">Carbon balance: gCO2 per g of substrate.</div><div class="ttdef"><b>Definition</b> acetate.hpp:56</div></div>
+<div class="ttc" id="anamespaceModels_1_1Stoichiometry_html_abb0f954ddbd1500205e680b0023f9a04"><div class="ttname"><a href="namespaceModels_1_1Stoichiometry.html#abb0f954ddbd1500205e680b0023f9a04">Models::Stoichiometry::m_cmol_acetate</a></div><div class="ttdeci">constexpr double m_cmol_acetate</div><div class="ttdoc">C2H4O2, 60/2 [g/Cmol].</div><div class="ttdef"><b>Definition</b> acetate.hpp:38</div></div>
+<div class="ttc" id="anamespaceModels_1_1Stoichiometry_html_ad2f96216eebfc8473429b2d74b4d5f8e"><div class="ttname"><a href="namespaceModels_1_1Stoichiometry.html#ad2f96216eebfc8473429b2d74b4d5f8e">Models::Stoichiometry::y_co2</a></div><div class="ttdeci">constexpr double y_co2(double m_cmol_sub, double y_x, double y_ac=0.0)</div><div class="ttdoc">Carbon balance: gCO2 per g of substrate.</div><div class="ttdef"><b>Definition</b> acetate.hpp:58</div></div>
 </div><!-- fragment -->
 <p>gCO2/gAc </p>
 
@@ -2052,8 +2151,8 @@ Here is the caller graph for this function:</div>
 <div class="line">        <a class="code hl_function" href="namespaceModels_1_1Stoichiometry.html#a8a9360dd19bd074706c1a80c158e6346">Stoichiometry::y_o2_ox</a>(<a class="code hl_variable" href="namespaceModels_1_1Stoichiometry.html#abb0f954ddbd1500205e680b0023f9a04">Stoichiometry::m_cmol_acetate</a>,</div>
 <div class="line">                               <a class="code hl_variable" href="namespaceModels_1_1Stoichiometry.html#adedb6f6173bb2fa715d76d4500aa5e68">Stoichiometry::gamma_acetate</a>,</div>
 <div class="line">                               <a class="code hl_variable" href="#affe613615af6cc37fb405fab4aba980d">y_x_ao</a>))</div>
-<div class="ttc" id="anamespaceModels_1_1Stoichiometry_html_a8a9360dd19bd074706c1a80c158e6346"><div class="ttname"><a href="namespaceModels_1_1Stoichiometry.html#a8a9360dd19bd074706c1a80c158e6346">Models::Stoichiometry::y_o2_ox</a></div><div class="ttdeci">constexpr double y_o2_ox(double m_cmol_sub, double gamma_sub, double y_x)</div><div class="ttdef"><b>Definition</b> acetate.hpp:67</div></div>
-<div class="ttc" id="anamespaceModels_1_1Stoichiometry_html_adedb6f6173bb2fa715d76d4500aa5e68"><div class="ttname"><a href="namespaceModels_1_1Stoichiometry.html#adedb6f6173bb2fa715d76d4500aa5e68">Models::Stoichiometry::gamma_acetate</a></div><div class="ttdeci">constexpr double gamma_acetate</div><div class="ttdoc">(2*4 + 4 - 2*2)/2</div><div class="ttdef"><b>Definition</b> acetate.hpp:42</div></div>
+<div class="ttc" id="anamespaceModels_1_1Stoichiometry_html_a8a9360dd19bd074706c1a80c158e6346"><div class="ttname"><a href="namespaceModels_1_1Stoichiometry.html#a8a9360dd19bd074706c1a80c158e6346">Models::Stoichiometry::y_o2_ox</a></div><div class="ttdeci">constexpr double y_o2_ox(double m_cmol_sub, double gamma_sub, double y_x)</div><div class="ttdef"><b>Definition</b> acetate.hpp:69</div></div>
+<div class="ttc" id="anamespaceModels_1_1Stoichiometry_html_adedb6f6173bb2fa715d76d4500aa5e68"><div class="ttname"><a href="namespaceModels_1_1Stoichiometry.html#adedb6f6173bb2fa715d76d4500aa5e68">Models::Stoichiometry::gamma_acetate</a></div><div class="ttdeci">constexpr double gamma_acetate</div><div class="ttdoc">(2*4 + 4 - 2*2)/2</div><div class="ttdef"><b>Definition</b> acetate.hpp:44</div></div>
 </div><!-- fragment -->
 <p>gO2/gAc </p>
 
