@@ -495,7 +495,7 @@ namespace Models
   {
     Kokkos::View<FloatType**,
                  ComputeSpace::array_layout,
-                 Kokkos::MemoryTraits<Kokkos::MemoryTraitsFlags::Restrict>>
+                 Kokkos::MemoryTraits<Kokkos::MemoryTraitsFlags::Restrict> >
         buffer_e = buffer_arr;
 
     const FloatType current_l = GET_PROPERTY(particle_var::length);

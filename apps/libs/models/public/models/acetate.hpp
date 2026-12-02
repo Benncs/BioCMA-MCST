@@ -4,6 +4,7 @@
 #include "Kokkos_Assert.hpp"
 #include "Kokkos_Core_fwd.hpp"
 #include "Kokkos_Macros.hpp"
+#include "Kokkos_MathematicalFunctions.hpp"
 #include "common/common.hpp"
 #include "common/static_for.hpp"
 #include "common/traits.hpp"
@@ -12,6 +13,7 @@
 #include <array>
 #include <mc/prng/prng_extension.hpp>
 #include <mc/traits.hpp>
+#include <numbers>
 #include <optional>
 #include <string_view>
 
@@ -167,14 +169,17 @@ namespace Models
     using reaction_rates = Kokkos::Array<FloatType, N_R>;
     using uptake_rates = Kokkos::Array<FloatType, N_N>;
 
-    MODEL_CONSTANT FloatType a_max_m = 2e-6 / 3600.; // m/s
-    MODEL_CONSTANT FloatType l_max_m = 2e-6;         // m
+    MODEL_CONSTANT FloatType l_max_m = 4.69e-6;      // 2e-6;         // m
     MODEL_CONSTANT FloatType l_min_m = l_max_m / 2.; // m
     MODEL_CONSTANT FloatType d_m = 0.6e-6;           // m
     MODEL_CONSTANT FloatType lin_density
         = c_linear_density(static_cast<FloatType>(1000), d_m); // kg/m
 
     /// Monod affinity constants [kg/m^3]
+    // Fluxes of one cell are ~1e-19 kg/s: computed in pg (1e-15 kg) so that
+    // products with small concentrations stay normal floats
+    MODEL_CONSTANT FloatType mass_scale = 1e15F; // pg/kg
+    MODEL_CONSTANT FloatType lin_density_pg = lin_density * mass_scale; // pg/m
     MODEL_CONSTANT FloatType k_s = 1e-3;
     /// Anane et. al 2017 (Biochem. Eng. J).
     MODEL_CONSTANT FloatType k_o = 1e-5;
@@ -279,7 +284,19 @@ namespace Models
     /// Acetate uptake capacity relative to the glucose one
     MODEL_CONSTANT FloatType f_ac_max = 1. / 3.;
 
-    MODEL_CONSTANT FloatType phi_s_max = a_max_m * lin_density / y_x_go; // kg/s
+    MODEL_CONSTANT FloatType a_max_m = l_max_m / 3600.;
+    MODEL_CONSTANT FloatType alpha_pa = 0.45;
+    MODEL_CONSTANT FloatType phi_s_max
+        = lin_density * a_max_m
+          / (y_x_go
+             + alpha_pa * y_x_ao); // a_max_m * lin_density / y_x_go; // kg/s
+
+    MODEL_CONSTANT FloatType phi_a_max = phi_s_max * alpha_pa; // kg/s
+    MODEL_CONSTANT FloatType phi_s_max_pg = phi_s_max * mass_scale; // pg/s
+    MODEL_CONSTANT FloatType phi_a_max_pg = phi_a_max * mass_scale; // pg/s
+
+    // constexpr FloatType mu_exp
+    //     = a_max_m * std::numbers::ln2 / (l_max_m / 2) * 3600;
 
     /// Highest biomass concentration the reactor is expected to reach
     /// [kg/m^3]. Sizes the cap below, no influence on the metabolism;
@@ -306,7 +323,7 @@ namespace Models
 
     MODEL_CONSTANT auto l_max_dist
         = MC::Distributions::TruncatedNormal<FloatType>(
-            l_max_m, l_max_m / 10., l_max_m * 0.7, 1.3 * l_max_m);
+            l_max_m, 5.15751878329e-7, 0, 1);
 
     MODEL_CONSTANT auto l_dist = MC::Distributions::TruncatedNormal<FloatType>(
         l_max_m * 0.75, l_max_m / 10., 0.7 * l_min_m, l_max_m * 1.3);
@@ -377,12 +394,12 @@ namespace Models
      * @param length           length of the cell [m]
      * @param d_t              time step [s]
      */
-    KOKKOS_INLINE_FUNCTION static uptake_rates uptake(const FloatType c_s,
-                                                      const FloatType c_o2,
-                                                      const FloatType c_ac,
-                                                      const FloatType a_max,
-                                                      const FloatType length,
-                                                      const FloatType d_t);
+    KOKKOS_INLINE_FUNCTION static uptake_rates uptake(FloatType c_s,
+                                                      FloatType c_o2,
+                                                      FloatType c_ac,
+                                                      FloatType a_max,
+                                                      FloatType length,
+                                                      FloatType d_t);
 
     /**
      * @brief  metabolism().
@@ -405,20 +422,20 @@ namespace Models
                   const FloatType length,
                   const FloatType d_t)
   {
-    const FloatType phi_s_max_p = a_max * lin_density * inv_y_x_go;
-    const FloatType phi_o2_max_p = f_o2_max * y_o2_go * phi_s_max_p;
-    const FloatType phi_ac_max_p = f_ac_max * phi_s_max_p;
+    // const FloatType phi_s_max_p = a_max * lin_density * inv_y_x_go;
+    const FloatType phi_o2_max_p = f_o2_max * y_o2_go * phi_s_max_pg;
+    // const FloatType phi_ac_max_p = f_ac_max * phi_s_max_p;
 
     const FloatType share
-        = (length * lin_density) / ((f_pos * x_c_max * d_t) + d_t_floor);
+        = (length * lin_density_pg) / ((f_pos * x_c_max * d_t) + d_t_floor);
 
     // Monod factors, one division for the three
     const auto [m_s, m_o2, m_ac] = monod_batch(c_s, k_s, c_o2, k_o, c_ac, k_a);
 
     uptake_rates phi{};
-    phi[S] = phi_s_max_p * m_s;
+    phi[S] = phi_s_max_pg * m_s;
     phi[O2] = Kokkos::min(phi_o2_max_p * m_o2, share * c_o2);
-    phi[Ac] = Kokkos::min(phi_ac_max_p * m_ac, share * c_ac);
+    phi[Ac] = Kokkos::min(phi_a_max_pg * m_ac, share * c_ac);
     return phi;
   }
 
@@ -470,10 +487,11 @@ namespace Models
     auto dist_ap
         = MC::Distributions::LogNormal<FloatType>(_ap_0, sigma_log_inheritance);
     static constexpr auto ld = l_dist;
+    static constexpr auto lmaxd = l_max_dist;
     //    static constexpr auto lm = l_dist;
     auto gen = random_pool.get_state();
     GET_PROPERTY(particle_var::length) = ld.draw(gen);
-    GET_PROPERTY(particle_var::l_max) = l_max_m;
+    GET_PROPERTY(particle_var::l_max) = lmaxd.draw(gen);
     GET_PROPERTY(particle_var::a_p) = dist_ap.draw(gen);
     GET_PROPERTY(particle_var::a_max) = a_max_dist.mean();
     random_pool.free_state(gen);
@@ -505,7 +523,7 @@ namespace Models
                  d_t);
 
     // Growth capacity of the individual, in ]0, a_max] by division()
-    const FloatType nu_p = GET_PROPERTY(particle_var::a_p) * lin_density;
+    const FloatType nu_p = GET_PROPERTY(particle_var::a_p) * lin_density_pg;
 
     const reaction_rates r = metabolism(phi, nu_p);
 
@@ -513,7 +531,7 @@ namespace Models
     const species_rates d = apply_stoichiometry<stoichiometry>(r);
 
     constexpr FloatType inv_lin_density
-        = static_cast<FloatType>(1) / lin_density;
+        = static_cast<FloatType>(1) / lin_density_pg;
     const FloatType a_e = d[X] * inv_lin_density;
 
     GET_PROPERTY(particle_var::a_e) = a_e;
@@ -523,14 +541,16 @@ namespace Models
 
     GET_PROPERTY(particle_var::length) += d_t * a_e;
 
-    GET_PROPERTY(particle_var::phi_s) = d[S];
-    GET_PROPERTY(particle_var::phi_o2) = d[O2];
-    GET_PROPERTY(particle_var::phi_a) = d[Ac];
+    // Outputs back in kg/s
+    constexpr FloatType inv_mass_scale = static_cast<FloatType>(1) / mass_scale;
+    GET_PROPERTY(particle_var::phi_s) = d[S] * inv_mass_scale;
+    GET_PROPERTY(particle_var::phi_o2) = d[O2] * inv_mass_scale;
+    GET_PROPERTY(particle_var::phi_a) = d[Ac] * inv_mass_scale;
 
-    GET_CONTRIBS(S) = d[S];
-    GET_CONTRIBS(O2) = d[O2];
-    GET_CONTRIBS(Ac) = d[Ac];
-    GET_CONTRIBS(Co2) = d[Co2];
+    GET_CONTRIBS(S) = d[S] * inv_mass_scale;
+    GET_CONTRIBS(O2) = d[O2] * inv_mass_scale;
+    GET_CONTRIBS(Ac) = d[Ac] * inv_mass_scale;
+    GET_CONTRIBS(Co2) = d[Co2] * inv_mass_scale;
 
     return check_div(GET_PROPERTY(Self::particle_var::length),
                      GET_PROPERTY(Self::particle_var::l_max));
@@ -545,7 +565,7 @@ namespace Models
   {
     Kokkos::View<FloatType**,
                  ComputeSpace::array_layout,
-                 Kokkos::MemoryTraits<Kokkos::MemoryTraitsFlags::Restrict>>
+                 Kokkos::MemoryTraits<Kokkos::MemoryTraitsFlags::Restrict> >
         buffer_e = buffer_arr;
 
     const FloatType current_l = GET_PROPERTY(particle_var::length);
@@ -579,12 +599,11 @@ namespace Models
     //     current_a_e
     //     + (a_p_recovery * (GET_PROPERTY(particle_var::a_p) - current_a_e)));
     //
-    //
+
     const FloatType r = 0.2;
     const auto satisfaction = current_a_e / GET_PROPERTY(particle_var::a_p);
-    const auto a_max = GET_PROPERTY(particle_var::a_max);
     const auto a_target = static_cast<double>(
-        current_a_e + r * satisfaction * (a_max - current_a_e)
+        current_a_e + r * satisfaction * (currernt_a_max - current_a_e)
 
     );
 
@@ -609,7 +628,7 @@ namespace Models
     const FloatType lmax2 = local_l.draw(gen);
     random_pool.free_state(gen);
 
-    const FloatType a_up = 1.5 * a_max;
+    const FloatType a_up = 1. * currernt_a_max;
     // Clamped to [a_p_min, a_max]
     const auto ap_1 = Kokkos::clamp(ap_gen_1, ap_min, a_up);
     const auto ap_2 = Kokkos::clamp(ap_gen_2, ap_min, a_up);
