@@ -203,8 +203,8 @@ namespace
         [absolute_time, n_compartment, with_age, export_position](
             auto& container)
         {
-          using CurrentModel = typename std::remove_reference<decltype(
-              container)>::type::UsedModel;
+          using CurrentModel = typename std::remove_reference<
+              decltype(container)>::type::UsedModel;
           return PostProcessing::get_properties<CurrentModel>(absolute_time,
                                                               container,
                                                               n_compartment,

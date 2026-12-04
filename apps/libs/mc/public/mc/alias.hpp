@@ -68,7 +68,7 @@ namespace MC
       = Kokkos::View<F* [Nc],
                      Kokkos::LayoutStride,
                      ComputeSpace::scratch_memory_space,
-                     Kokkos::MemoryTraits<Kokkos::Unmanaged> >;
+                     Kokkos::MemoryTraits<Kokkos::Unmanaged>>;
 
   template <FloatingPointType F>
   using DynParticlesModel
@@ -82,7 +82,7 @@ namespace MC
       = Kokkos::View<F**,
                      Kokkos::LayoutStride,
                      ComputeSpace::scratch_memory_space,
-                     Kokkos::MemoryTraits<Kokkos::Unmanaged> >;
+                     Kokkos::MemoryTraits<Kokkos::Unmanaged>>;
 
   // NOLINTEND(hicpp-avoid-c-arrays,cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
 

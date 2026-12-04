@@ -54,6 +54,8 @@ namespace
   int division_law = DivisionLaw::Deterministic;
   FloatType division_sigma = tau_division / 10.;
 
+  bool synchro_age = false;
+
   enum class particle_var : uint8_t
   {
     t_age = 0,
@@ -69,6 +71,8 @@ namespace
     division_law = Common::read_env_or("BIOMC_UDF_DIVISION_LAW", division_law);
     division_sigma
         = Common::read_env_or("BIOMC_UDF_DIVISION_SIGMA", division_sigma);
+
+    synchro_age = Common::read_env_or("BIOMC_UDF_SYNCHRO_AGE", false);
 
     std::printf("[UDF]: Division time model loaded, law=%d tau=%g sigma=%g\r\n",
                 division_law,
@@ -117,10 +121,12 @@ namespace
             [[maybe_unused]] const UdfModel::Config& config)
   {
     auto gen = random_pool.get_state();
-    GET_PROPERTY(particle_var::t_div) = draw_t_div(gen);
+    const auto t_dv = draw_t_div(gen);
+    FloatType t_age = (synchro_age) ? 0.F : gen.frand(0.F, t_dv);
     random_pool.free_state(gen);
 
-    GET_PROPERTY(particle_var::t_age) = 0.;
+    GET_PROPERTY(particle_var::t_div) = t_dv;
+    GET_PROPERTY(particle_var::t_age) = t_age;
     GET_PROPERTY(particle_var::length) = l_min_m;
     GET_PROPERTY(particle_var::phi_s) = 0.;
   };

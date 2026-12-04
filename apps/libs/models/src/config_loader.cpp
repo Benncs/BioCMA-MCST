@@ -74,10 +74,12 @@ namespace Models
   //     = Common::read_env_or("BIOMC_ACETATE_AP0", 0.5);
   // ;
 
+  Acetate::FloatType r_inhl = Common::read_env_or("BIOMC_ACETATE_R", 0.1);
   Acetate::Config
   Acetate::get_config([[maybe_unused]] const ExecInfo& info,
                       [[maybe_unused]] const std::size_t n)
   {
+    Acetate::FloatType r_inhl = Common::read_env_or("BIOMC_ACETATE_R", 0.1);
     return Common::read_env_or("BIOMC_ACETATE_AP0",
                                static_cast<Acetate::FloatType>(0.5));
   }

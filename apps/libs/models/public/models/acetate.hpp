@@ -6,6 +6,7 @@
 #include "Kokkos_Macros.hpp"
 #include "Kokkos_MathematicalFunctions.hpp"
 #include "common/common.hpp"
+#include "common/env_var.hpp"
 #include "common/static_for.hpp"
 #include "common/traits.hpp"
 #include "mc/macros.hpp"
@@ -178,7 +179,7 @@ namespace Models
     /// Monod affinity constants [kg/m^3]
     // Fluxes of one cell are ~1e-19 kg/s: computed in pg (1e-15 kg) so that
     // products with small concentrations stay normal floats
-    MODEL_CONSTANT FloatType mass_scale = 1e15F; // pg/kg
+    MODEL_CONSTANT FloatType mass_scale = 1e15F;                        // pg/kg
     MODEL_CONSTANT FloatType lin_density_pg = lin_density * mass_scale; // pg/m
     MODEL_CONSTANT FloatType k_s = 1e-3;
     /// Anane et. al 2017 (Biochem. Eng. J).
@@ -291,7 +292,7 @@ namespace Models
           / (y_x_go
              + alpha_pa * y_x_ao); // a_max_m * lin_density / y_x_go; // kg/s
 
-    MODEL_CONSTANT FloatType phi_a_max = phi_s_max * alpha_pa; // kg/s
+    MODEL_CONSTANT FloatType phi_a_max = phi_s_max * alpha_pa;      // kg/s
     MODEL_CONSTANT FloatType phi_s_max_pg = phi_s_max * mass_scale; // pg/s
     MODEL_CONSTANT FloatType phi_a_max_pg = phi_a_max * mass_scale; // pg/s
 
@@ -327,6 +328,8 @@ namespace Models
 
     MODEL_CONSTANT auto l_dist = MC::Distributions::TruncatedNormal<FloatType>(
         l_max_m * 0.75, l_max_m / 10., 0.7 * l_min_m, l_max_m * 1.3);
+
+    static FloatType r_inhl;
 
     /// Host side, see Config. Defined in config_loader.cpp
     static Config get_config(const ExecInfo& info, std::size_t n);
@@ -565,7 +568,7 @@ namespace Models
   {
     Kokkos::View<FloatType**,
                  ComputeSpace::array_layout,
-                 Kokkos::MemoryTraits<Kokkos::MemoryTraitsFlags::Restrict> >
+                 Kokkos::MemoryTraits<Kokkos::MemoryTraitsFlags::Restrict>>
         buffer_e = buffer_arr;
 
     const FloatType current_l = GET_PROPERTY(particle_var::length);

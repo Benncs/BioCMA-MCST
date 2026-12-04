@@ -137,6 +137,8 @@ namespace Models
 
       auto& l = GET_PROPERTY(Self::particle_var::l);
       auto& mu_p = GET_PROPERTY(Self::particle_var::mu_p);
+      const auto l0
+          = GET_PROPERTY(Self::particle_var::_init_only_cell_lenghtening);
 
       // Instantaneous mu from Monod
       const FloatType mu = mu_max * s / (k_s + s);
@@ -146,9 +148,13 @@ namespace Models
       // Store only for being exported in 1/h
       GET_PROPERTY(Self::particle_var::mue) = mu_eff * 3600.;
 
+      const auto qs = mu_eff * l0;
+
       // Contributions
-      const auto phi_s
-          = -mu_eff * y_s_x * static_cast<FloatType>(mass(idx, arr));
+      // fix 2/12/2026: consumption is proportional to mass but not growth
+      // const auto phi_s
+      //     = -mu_eff * y_s_x * static_cast<FloatType>(mass(idx, arr));
+      const auto phi_s = -qs * y_s_x * lin_density;
 
       GET_PROPERTY(Self::particle_var::phi_s_c) = phi_s;
       GET_CONTRIBS(0) = phi_s;
@@ -156,9 +162,7 @@ namespace Models
       // ODE
 
       // Lengthening
-      l += d_t
-           * (mu_eff
-              * GET_PROPERTY(Self::particle_var::_init_only_cell_lenghtening));
+      l += d_t * qs;
 
       // Growth rate
       mu_p += d_t * inv_tau * (mu - mu_p);
