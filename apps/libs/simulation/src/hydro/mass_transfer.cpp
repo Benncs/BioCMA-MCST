@@ -109,12 +109,12 @@ namespace
     operator()(const Simulation::MassTransfer::Type::FlowmapKla& _) const
     {
       (void)_;
-      // Simulation::MassTransfer::Impl::flowmap_gas_liquid_mass_transfer(
-      //     *proxy,
-      //     liquid_scalar->getConcentrationArray(),
-      //     gas_scalar->getConcentrationArray(),
-      //     liquid_scalar->getVolume(),
-      //     state);
+      Simulation::MassTransfer::Impl::flowmap_kla_gas_liquid_mass_transfer(
+          *proxy,
+          liquid_scalar->getConcentrationArray(),
+          gas_scalar->getConcentrationArray(),
+          liquid_scalar->getVolume(),
+          state);
     }
   };
 

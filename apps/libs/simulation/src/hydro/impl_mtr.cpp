@@ -1,4 +1,4 @@
-#include "common/common.hpp"
+#include <common/common.hpp>
 #include <common/eigen_diag.hpp>
 #include <stdexcept>
 EIGEN_DIAG_PUSH
@@ -11,7 +11,6 @@ EIGEN_DIAG_POP
 #include <hydro/impl_mass_transfer.hpp>
 #include <scalar_simulation.hpp>
 #include <simulation/mass_transfer.hpp>
-
 namespace
 {
 
@@ -160,9 +159,15 @@ namespace Simulation::MassTransfer
         [[maybe_unused]] const Eigen::MatrixXd& liquid_volume,
         [[maybe_unused]] const CmaUtils::IterationStatePtrType& state)
     {
-      // const auto kla = state.infos.at("kla");
-      throw std::runtime_error(
-          "flowmap_kla_gas_liquid_mass_transfer: not implemented yet");
+      const auto kla_raw = state->get_misc("kla");
+
+      const Eigen::Map<Eigen::ArrayXd> kla = Eigen::Map<Eigen::ArrayXd>(
+          const_cast<double*>(kla_raw.data()), EIGEN_INDEX(kla_raw.size()));
+
+      assert(kla.size() == mtr.kla.cols() && "kla compartment size mtr check");
+
+      // kla: (n_species, n_compartment), same kla for every species
+      mtr.kla.rowwise() = kla.transpose();
     }
 
   } // namespace Impl
