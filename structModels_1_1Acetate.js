@@ -169,6 +169,7 @@ var structModels_1_1Acetate =
     [ "phi_a_max_pg", "structModels_1_1Acetate.html#a53bf95c8c8a29a551a464d16eb7f3632", null ],
     [ "phi_s_max", "structModels_1_1Acetate.html#a1408340cf4feb9ddd9c6ac07d14f21b3", null ],
     [ "phi_s_max_pg", "structModels_1_1Acetate.html#a970ac15fbf080f701851e1572f1b03ca", null ],
+    [ "r_inhl", "structModels_1_1Acetate.html#ad4125bf2aac04386de69f7d85fce4243", null ],
     [ "sigma_log_inheritance", "structModels_1_1Acetate.html#a4b27442bed02d2b7cced80b8a81b8ca1", null ],
     [ "stoichiometry", "structModels_1_1Acetate.html#a05f34502019d579a037880cfba3502c1", null ],
     [ "x_c_max", "structModels_1_1Acetate.html#a23fe076d0994b1f796899c5bdd234752", null ],
