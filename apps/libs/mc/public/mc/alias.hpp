@@ -116,6 +116,8 @@ namespace MC
 
     // Force layout left because iteration on age(i,0)->age(i,1) is never done
     // in compute kernel
+    // WARNING: t_ref stores absolute time in float -> ages (t - t_ref) carry
+    // up rounding error
     template <typename Exec>
     using ParticleAgesBase
         = Kokkos::View<float* [2], Kokkos::LayoutLeft, Exec>; // NOLINT

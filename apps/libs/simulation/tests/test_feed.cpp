@@ -109,14 +109,14 @@ test_update_exp()
 
   for (int i = 0; i < n_it + 1; ++i)
   {
-    auto expected = original_flow + std::exp(t * alpha);
+    auto expected = original_flow * std::exp(t * alpha);
 
     feed.update(t, d_t);
 
     assert(std::abs(feed.flow - expected) < TEST_TOLERANCE);
     t += d_t;
   }
-  auto expected = original_flow + std::exp(t_end * alpha);
+  auto expected = original_flow * std::exp(t_end * alpha);
   std::cerr << feed.flow << std::endl;
   std::cerr << expected << std::endl;
   assert(std::abs(feed.flow - expected) < TEST_TOLERANCE);
