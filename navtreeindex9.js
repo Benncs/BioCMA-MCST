@@ -1,5 +1,6 @@
 var NAVTREEINDEX9 =
 {
+"structMC_1_1Impl_1_1FirstTouchFunctor.html#ae9136ccad799852b50963bea12ff0ce7":[4,0,7,1,0,1],
 "structMC_1_1LeavingFlow.html":[2,0,10,6],
 "structMC_1_1LeavingFlow.html":[4,0,7,6],
 "structMC_1_1LeavingFlow.html#a0a75412ec8fd8ac9ea9c73d1ec67f9fb":[2,0,10,6,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX9 =
 "structModels_1_1Acetate.html#a8c52994ff7bc58e3b8b05ed40541f468":[2,0,12,4,32],
 "structModels_1_1Acetate.html#a8c52994ff7bc58e3b8b05ed40541f468":[4,0,9,0,32],
 "structModels_1_1Acetate.html#a8d7699f0863a852a9d91449c60f662b5":[2,0,12,4,78],
-"structModels_1_1Acetate.html#a8d7699f0863a852a9d91449c60f662b5":[4,0,9,0,78],
-"structModels_1_1Acetate.html#a947cfab603cf7ba4486699523b9382fa":[2,0,12,4,20]
+"structModels_1_1Acetate.html#a8d7699f0863a852a9d91449c60f662b5":[4,0,9,0,78]
 };

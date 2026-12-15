@@ -92,7 +92,7 @@ Classes</h2></td></tr>
 Public Types</h2></td></tr>
 <tr class="memitem:a7f64adb1ad8e296dd30cfc10d4f60fea" id="r_a7f64adb1ad8e296dd30cfc10d4f60fea"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f64adb1ad8e296dd30cfc10d4f60fea">TeamPolicy</a> = Kokkos::TeamPolicy&lt;ComputeSpace&gt;</td></tr>
 <tr class="memitem:a0ab57bf02382235f5e0d8c872e7659ba" id="r_a0ab57bf02382235f5e0d8c872e7659ba"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ab57bf02382235f5e0d8c872e7659ba">TeamMember</a> = TeamPolicy::member_type</td></tr>
-<tr class="memitem:aade88235d0802383f297c1de07fdfe90" id="r_aade88235d0802383f297c1de07fdfe90"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aade88235d0802383f297c1de07fdfe90">float_type</a> = float</td></tr>
+<tr class="memitem:a389d8044d1ca82bc8e49aa6906b597fb" id="r_a389d8044d1ca82bc8e49aa6906b597fb"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a389d8044d1ca82bc8e49aa6906b597fb">float_type</a> = <a class="el" href="namespaceMC.html#a26d388bb92ad53c0d617e38860793c11">MC::ContributionType</a></td></tr>
 <tr class="memitem:ab59594df9988e6f2b4d2cb7a30b3def2" id="r_ab59594df9988e6f2b4d2cb7a30b3def2"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab59594df9988e6f2b4d2cb7a30b3def2">ScratchView</a></td></tr>
 <tr class="memitem:a7f64adb1ad8e296dd30cfc10d4f60fea" id="r_a7f64adb1ad8e296dd30cfc10d4f60fea"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f64adb1ad8e296dd30cfc10d4f60fea">TeamPolicy</a> = Kokkos::TeamPolicy&lt;ComputeSpace&gt;</td></tr>
 <tr class="memitem:a0ab57bf02382235f5e0d8c872e7659ba" id="r_a0ab57bf02382235f5e0d8c872e7659ba"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ab57bf02382235f5e0d8c872e7659ba">TeamMember</a> = TeamPolicy::member_type</td></tr>
@@ -133,8 +133,8 @@ Public Attributes</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;<a class="el" href="conceptModelType.html">ModelType</a> M&gt;<br />
 struct ContributionFunctor&lt; M &gt;</div><p>Model update and contributions and divison TODO: rename. </p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
-<a id="aade88235d0802383f297c1de07fdfe90" name="aade88235d0802383f297c1de07fdfe90"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aade88235d0802383f297c1de07fdfe90">&#9670;&#160;</a></span>float_type <span class="overload">[1/2]</span></h2>
+<a id="a389d8044d1ca82bc8e49aa6906b597fb" name="a389d8044d1ca82bc8e49aa6906b597fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a389d8044d1ca82bc8e49aa6906b597fb">&#9670;&#160;</a></span>float_type <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -142,7 +142,7 @@ struct ContributionFunctor&lt; M &gt;</div><p>Model update and contributions and
 template&lt;<a class="el" href="conceptModelType.html">ModelType</a> M&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="structContributionFunctor.html">ContributionFunctor</a>&lt; M &gt;::float_type = float</td>
+          <td class="memname">using <a class="el" href="structContributionFunctor.html">ContributionFunctor</a>&lt; M &gt;::float_type = <a class="el" href="namespaceMC.html#a26d388bb92ad53c0d617e38860793c11">MC::ContributionType</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -178,10 +178,10 @@ template&lt;<a class="el" href="conceptModelType.html">ModelType</a> M&gt; </div
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line"> Kokkos::View&lt;<a class="code hl_typedef" href="#aade88235d0802383f297c1de07fdfe90">float_type</a>**,</div>
+<b>Initial value:</b><div class="fragment"><div class="line"> Kokkos::View&lt;<a class="code hl_typedef" href="#a389d8044d1ca82bc8e49aa6906b597fb">float_type</a>**,</div>
 <div class="line">                     Kokkos::LayoutRight,</div>
 <div class="line">                     TeamPolicy::execution_space::scratch_memory_space&gt;</div>
-<div class="ttc" id="astructContributionFunctor_html_aade88235d0802383f297c1de07fdfe90"><div class="ttname"><a href="#aade88235d0802383f297c1de07fdfe90">ContributionFunctor::float_type</a></div><div class="ttdeci">float float_type</div><div class="ttdef"><b>Definition</b> contribution_kernel.hpp:32</div></div>
+<div class="ttc" id="astructContributionFunctor_html_a389d8044d1ca82bc8e49aa6906b597fb"><div class="ttname"><a href="#a389d8044d1ca82bc8e49aa6906b597fb">ContributionFunctor::float_type</a></div><div class="ttdeci">MC::ContributionType float_type</div><div class="ttdef"><b>Definition</b> contribution_kernel.hpp:32</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -198,7 +198,7 @@ template&lt;<a class="el" href="conceptModelType.html">ModelType</a> M&gt; </div
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line"> Kokkos::View&lt;<a class="code hl_typedef" href="#aade88235d0802383f297c1de07fdfe90">float_type</a>*,</div>
+<b>Initial value:</b><div class="fragment"><div class="line"> Kokkos::View&lt;<a class="code hl_typedef" href="#a389d8044d1ca82bc8e49aa6906b597fb">float_type</a>*,</div>
 <div class="line">                     TeamPolicy::execution_space::scratch_memory_space&gt;</div>
 </div><!-- fragment -->
 </div>
