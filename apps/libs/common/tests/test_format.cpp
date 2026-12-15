@@ -1,5 +1,6 @@
 #include <cassert>
 #include <common/logger.hpp>
+#include <cstdint>
 
 static constexpr std::string_view ref_1 = "Hello world!";
 

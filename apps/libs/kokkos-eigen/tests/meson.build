@@ -19,20 +19,20 @@ dep_app = declare_dependency(
 #     link_args: [flto_flag],
 # )
 
-flags_test = '' #'-Wall -Wextra'
+flags_test = [] # ['-Wall', '-Wextra']
 
 test_basic = executable(
     'kokkos_eigen_test_basic',
     'test_basic.cpp',
     dependencies: [dep_app],
-    cpp_args: [flags_test],
+    cpp_args: flags_test,
 )
 
 test_sync = executable(
     'kokkos_eigen_test_sync',
     'test_sync.cpp',
     dependencies: [dep_app],
-    cpp_args: [flags_test],
+    cpp_args: flags_test,
 )
 test('kokkos_eigen_test_basic', test_basic)
 test('kokkos_eigen_test_sync', test_sync)

@@ -1,5 +1,6 @@
 #include <cassert>
 #include <common/env_var.hpp>
+#include <cstdint>
 #include <iostream>
 #include <string>
 #include <string_view>
