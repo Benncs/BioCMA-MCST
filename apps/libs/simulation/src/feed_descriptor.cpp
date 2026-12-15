@@ -20,7 +20,7 @@ namespace
     inline void
     operator()(Simulation::Feed::Exponential& x) const noexcept
     {
-      self.flow = x.f0 + std::exp(x.alpha * t);
+      self.flow = x.f0 * std::exp(x.alpha * t);
     }
 
     inline void
@@ -241,7 +241,7 @@ namespace Simulation::Feed
   std::size_t
   SimulationFeed::n_gas_flow() const noexcept
   {
-    return (m_gas) ? m_liquid->size() : 0;
+    return (m_gas) ? m_gas->size() : 0;
   }
 
   SimulationFeed

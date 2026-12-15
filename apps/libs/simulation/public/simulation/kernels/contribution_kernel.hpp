@@ -29,7 +29,7 @@ template <ModelType M> struct ContributionFunctor
 
   using TeamPolicy = Kokkos::TeamPolicy<ComputeSpace>;
   using TeamMember = TeamPolicy::member_type;
-  using float_type = float;
+  using float_type = MC::ContributionType;
   using ScratchView
       = Kokkos::View<float_type**,
                      Kokkos::LayoutRight,
