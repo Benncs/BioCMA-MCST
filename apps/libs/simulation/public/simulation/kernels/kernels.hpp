@@ -154,6 +154,10 @@ namespace Simulation::KernelInline
         move_kernel.m_p_team_move = 1;
         npt = 1;
       }
+      else
+      {
+        move_kernel.m_p_team_move = npt;
+      }
       const std::size_t league_size = Common::c_league_size(n_particle, npt);
 
       auto policy = Kokkos::TeamPolicy<TagMove>(move_space,
@@ -174,6 +178,10 @@ namespace Simulation::KernelInline
         move_kernel.m_p_team_move = 1;
         npt = 1;
       }
+      else
+      {
+        move_kernel.m_p_team_move = npt;
+      }
       const std::size_t league_size = Common::c_league_size(n_particle, npt);
 
       auto policy
@@ -189,11 +197,15 @@ namespace Simulation::KernelInline
     void
     launch_leave_0d(const std::size_t n_particle)
     {
-      std::size_t npt = move_kernel.m_p_team_leave;
+      std::size_t npt = m_options.m_p_p_team_leave;
       if (n_particle <= npt)
       {
         move_kernel.m_p_team_leave = 1;
         npt = 1;
+      }
+      else
+      {
+        move_kernel.m_p_team_leave = npt;
       }
       const std::size_t league_size = Common::c_league_size(n_particle, npt);
 
@@ -277,6 +289,10 @@ namespace Simulation::KernelInline
         {
           contribution_kernel.m_particle_per_team = 1;
           npt = 1;
+        }
+        else
+        {
+          contribution_kernel.m_particle_per_team = npt;
         }
 
         league_size = Common::c_league_size(n_particle, npt);
