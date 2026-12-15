@@ -161,8 +161,10 @@ namespace MC
                         decltype(Kokkos::ALL),
                         std::size_t>;
 
-  using kernelContribution
-      = Kokkos::View<float**, Kokkos::LayoutLeft, MC::ComputeSpace, kernelMT>;
+  using ContributionType = double;
+
+  using kernelContribution = Kokkos::
+      View<ContributionType**, Kokkos::LayoutLeft, MC::ComputeSpace, kernelMT>;
 
   using ContributionView = decltype(Kokkos::Experimental::create_scatter_view(
       kernelContribution()));
