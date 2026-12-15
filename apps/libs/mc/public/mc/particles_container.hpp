@@ -276,126 +276,93 @@ namespace MC
     using TeamMember = TeamPolicy::member_type;
 
     /**
-     * @brief Functor for parallel particle removal and compaction using a
-     * scan-like approach.
+     * @brief Functor for parallel particle removal and compaction
      *
-     * This functor is designed to be executed in parallel (e.g., via Kokkos
-     * parallel algorithms) to identify and remove non-idle particles
-     * while compacting the container. It performs the following steps:
+     * Dead particles can be anywhere. After compaction n_used is
+     * new_size = n_used - n_inactive
+     * The buffer  is split in:
+     *  - head [0, new_size)      : with non-idle
+     *  - tail [new_size, n_used) : idle -> dropped
+     * Dead particles in the tail are simply dropped. Holes in the head are
+     * filled with the idle particles of the tail,
+     * by construction
+     * (n_inactive = dead_head + dead_tail = dead_tail + idle_tail).
      *
-     * 1. **Inactive Particle Detection**:
-     *    - Checks if the particle at index `i` non-idle using
-     *
-     * 2. **Scan Phase**:
-     *    - During the initial pass (`final = false`), it only counts inactive
-     * particles.
-     *    - The `scan_index` variable captures the prefix sum of inactive
-     * particles up to index `i`.
-     *
-     * 3. **Compaction Phase** (final pass, `final = true`):
-     *    - If the particle is  inactive and within the removal range
-     * (`scan_index < to_remove`), it finds a replacement particle from the end
-     * of the container (using atomic operations to avoid race conditions).
-     *    - The replacement particle must be alive (idle) and not the same as
-     * the particle being removed
-     *
-     * 4. **Particle Replacement**:
-     *    - Copies the position, model properties, and age data from the
-     * replacement particle to the position of the removed particle.
-     *    - Marks the original position of the removed particle as idle.
-     *
-     * @note **Thread Safety**:
-     *    - Uses atomic operations (`Kokkos::atomic_fetch_add`,
-     * `Kokkos::atomic_exchange`) to ensure safe concurrent access to shared
-     * variables (`update`, `offset`).
-     *    - The `final` pass is executed exactly once per particle, so no atomic
-     * operations are needed for the position and property copies.
-     *
-     *
+     * 1. TagFindSource, scan over the tail: k-th idle particle -> source(k)
+     * 2. TagFillGap, scan over the head: k-th hole <- source(k)
+     * Head and tail are disjoint: no atomic, result independent of the
+     * execution order.
      */
     template <ModelType M> struct CompactParticlesFunctor
     {
+      struct TagFindSource
+      {
+      };
+      struct TagFillGap
+      {
+      };
 
       CompactParticlesFunctor(MC::ParticleStatus _status,
                               M::SelfParticle _model,
                               M::SelfContribs _contribs,
                               MC::ParticlePositions _position,
                               MC::ParticleRefTime _t_ref,
-                              std::size_t _to_remove,
-                              std::size_t _last_used_index)
+                              std::size_t _new_size,
+                              std::size_t _n_inactive)
           : status(std::move(_status)), model(std::move(_model)),
             contribs(std::move(_contribs)), position(std::move(_position)),
-            t_ref(std::move(_t_ref)), offset("offset"), to_remove(_to_remove),
-            last_used_index(_last_used_index)
+            t_ref(std::move(_t_ref)),
+            source(Kokkos::view_alloc(Kokkos::WithoutInitializing,
+                                      "compact_source"),
+                   _n_inactive),
+            new_size(_new_size)
       {
-
-        Kokkos::deep_copy(offset, 0);
       }
 
       KOKKOS_INLINE_FUNCTION void
-      operator()(const int i, std::size_t& update, const bool final) const
+      operator()(TagFindSource /*tag*/,
+                 const std::size_t i,
+                 std::size_t& update,
+                 const bool final) const
       {
-
-        /** @note **Performance Consideration**:
-         *    - The loop to find a valid replacement particle (`idx_to_move`)
-         * may introduce overhead if many particles are inactive or if the
-         * container is highly fragmented.
-         *    - TODO: Consider using hierarchical parallelism (e.g., thread
-         * ranges) to optimize this step further.*/
-
-        // Check if the particle is non-idle.
-        const bool is_inactive = (status(i) != MC::Status::Idle);
-
-        // Capture the current prefix sum of inactive particles.
-        const std::size_t scan_index = update;
-
-        // Increment the shared counter if the particle is inactive.
-        update += is_inactive ? 1 : 0;
-
-        // Final pass: Compact the container by replacing inactive particles.
-        if (final && is_inactive && scan_index < to_remove)
+        const std::size_t idx = new_size + i;
+        const bool is_idle = (status(idx) == MC::Status::Idle);
+        if (final && is_idle)
         {
+          source(update) = idx;
+        }
+        update += is_idle ? 1 : 0;
+      }
 
-          const auto inactive_slot = i; // Index of the "gap" to fill
+      KOKKOS_INLINE_FUNCTION void
+      operator()(TagFillGap /*tag*/,
+                 const std::size_t i,
+                 std::size_t& update,
+                 const bool final) const
+      {
+        const bool is_inactive = (status(i) != MC::Status::Idle);
+        if (final && is_inactive)
+        {
+          const std::size_t src = source(update);
 
-          // Atomically find a replacement particle from the end of the
-          // container. The replacement must be alive (idle) and not the same as
-          // the particle being removed.
-          // Index of the particle that will "fill" the inactive slot
-          auto replacement_index
-              = last_used_index - Kokkos::atomic_fetch_add(&offset(), 1);
-          while (status(replacement_index) != MC::Status::Idle
-                 || replacement_index
-                        == static_cast<std::size_t>(inactive_slot))
-          {
-            replacement_index
-                = last_used_index - Kokkos::atomic_fetch_add(&offset(), 1);
-          }
+          position(i) = position(src);
 
-          // Mark the removed particle's position as idle.
-          status(inactive_slot) = MC::Status::Idle;
-
-          // Merge position EZ
-          // No need atomic: final executed exactly once
-          Kokkos::atomic_exchange(&position(inactive_slot),
-                                  position(replacement_index));
-
-          // TODO Use hierachical parallism here, thread range is likely to work
           for (std::size_t i_properties = 0; i_properties < M::n_var;
                ++i_properties)
           {
-            model(inactive_slot, i_properties)
-                = model(replacement_index, i_properties);
+            model(i, i_properties) = model(src, i_properties);
           }
 
           for (std::size_t i_c = 0; i_c < M::n_c; ++i_c)
           {
-            contribs(inactive_slot, i_c) = contribs(replacement_index, i_c);
+            contribs(i, i_c) = contribs(src, i_c);
           }
 
-          t_ref(inactive_slot, 0) = t_ref(replacement_index, 0);
-          t_ref(inactive_slot, 1) = t_ref(replacement_index, 1);
+          t_ref(i, 0) = t_ref(src, 0);
+          t_ref(i, 1) = t_ref(src, 1);
+          status(i) = MC::Status::Idle;
         }
+        update += is_inactive ? 1 : 0;
       }
 
       MC::ParticleStatus status;
@@ -403,9 +370,8 @@ namespace MC
       M::SelfContribs contribs;
       MC::ParticlePositions position;
       MC::ParticleRefTime t_ref;
-      Kokkos::View<std::size_t, ComputeSpace> offset;
-      std::size_t to_remove;
-      std::size_t last_used_index;
+      Kokkos::View<std::size_t*, ComputeSpace> source;
+      std::size_t new_size;
     };
 
     /**
@@ -422,12 +388,13 @@ namespace MC
                     std::size_t _original_size,
                     M::SelfParticle _model,
                     MC::ParticlePositions _position,
+                    MC::ParticleStatus _status,
                     MC::ParticleRefTime _t_ref,
                     M::SelfParticle _buffer_model,
                     MC::ParticlePositions _buffer_position)
           : current_time(_current_time), original_size(_original_size),
             model(std::move(_model)), t_ref(std::move(_t_ref)),
-            position(std::move(_position)),
+            position(std::move(_position)), status(std::move(_status)),
             buffer_model(std::move(_buffer_model)),
             buffer_position(std::move(_buffer_position))
       {
@@ -452,6 +419,9 @@ namespace MC
       {
         position(original_size + i) = buffer_position(i);
 
+        // Slots after n_used keep the status of removed particles
+        status(original_size + i) = MC::Status::Idle;
+
         // Actually needs buffer to store mother's hydraulic time
         // But set new hydraulic time to 0 to not create new buffer a save
         // memory usage
@@ -463,6 +433,7 @@ namespace MC
       M::SelfParticle model;
       MC::ParticleRefTime t_ref;
       MC::ParticlePositions position;
+      MC::ParticleStatus status;
       M::SelfParticle buffer_model;
       MC::ParticlePositions buffer_position;
     };
@@ -643,6 +614,7 @@ namespace MC
                                original_size,
                                model,
                                position,
+                               status,
                                t_ref,
                                buffer_model,
                                buffer_position);
@@ -789,52 +761,66 @@ namespace MC
       return;
     }
 
-    if (to_remove == n_used_elements)
-    {
-      _resize(0, true);
-      n_used_elements = 0;
-      inactive_counter = 0;
-    }
-    else if (to_remove > n_used_elements)
+    if (to_remove > n_used_elements)
     {
       throw std::runtime_error(
           "remove_inactive_particles: Error in kernel cannot remove more "
           "element than existing");
     }
-    else
+
+    // to_remove only triggers the compaction but the real reference is based on
+    // status we expect to_remove=n_inactive but this operation reduces
+    // potential bugs and do not cost a lot right now
+    const auto _status = status;
+    std::size_t n_inactive = 0;
+    Kokkos::parallel_reduce(
+        "count_inactive",
+        Kokkos::RangePolicy<ComputeSpace>(0, n_used_elements),
+        KOKKOS_LAMBDA(const std::size_t i, std::size_t& count) {
+          count += (_status(i) != MC::Status::Idle) ? 1 : 0;
+        },
+        n_inactive);
+
+    if (n_inactive == 0)
     {
+      return;
+    }
 
-      const auto new_used_item = n_used_elements - to_remove;
+    const auto new_used_item = n_used_elements - n_inactive;
 
-      const auto last_used_index = n_used_elements - 1;
-      Kokkos::parallel_scan(
-          "find_and_fill_gap",
-          Kokkos::RangePolicy<ComputeSpace>(0, n_used_elements),
-          CompactParticlesFunctor<M>(status,
-                                     model,
-                                     contribs,
-                                     position,
-                                     t_ref,
-                                     to_remove,
-                                     last_used_index));
+    using functor_type = CompactParticlesFunctor<M>;
+    const functor_type functor(
+        status, model, contribs, position, t_ref, new_used_item, n_inactive);
 
-      Kokkos::fence();
-      KOKKOS_ASSERT(this->position.extent(0) == n_allocated_elements);
-      KOKKOS_ASSERT(this->contribs.extent(0) == n_allocated_elements);
-      KOKKOS_ASSERT(this->model.extent(0) == n_allocated_elements);
-      KOKKOS_ASSERT(this->status.extent(0) == n_allocated_elements);
+    Kokkos::parallel_scan(
+        "compact_find_source",
+        Kokkos::RangePolicy<typename functor_type::TagFindSource, ComputeSpace>(
+            0, n_inactive),
+        functor);
 
-      n_used_elements = new_used_item;
-      const bool do_shrink = n_used_elements <= static_cast<std::size_t>(
-                                 rt_params.shrink_ratio * n_allocated_elements);
+    Kokkos::parallel_scan(
+        "compact_fill_gap",
+        Kokkos::RangePolicy<typename functor_type::TagFillGap, ComputeSpace>(
+            0, new_used_item),
+        functor);
 
-      if (do_shrink)
-      {
-        // force to true if we want to shrink
-        _resize(n_used_elements * rt_params.allocation_factor, true);
-      }
-      inactive_counter = inactive_counter - to_remove;
-    };
+    Kokkos::fence();
+    KOKKOS_ASSERT(this->position.extent(0) == n_allocated_elements);
+    KOKKOS_ASSERT(this->contribs.extent(0) == n_allocated_elements);
+    KOKKOS_ASSERT(this->model.extent(0) == n_allocated_elements);
+    KOKKOS_ASSERT(this->status.extent(0) == n_allocated_elements);
+
+    n_used_elements = new_used_item;
+    const bool do_shrink = n_used_elements <= static_cast<std::size_t>(
+                               rt_params.shrink_ratio * n_allocated_elements);
+
+    if (do_shrink)
+    {
+      // force to true if we want to shrink
+      _resize(n_used_elements * rt_params.allocation_factor, true);
+    }
+    inactive_counter
+        = (inactive_counter > n_inactive) ? inactive_counter - n_inactive : 0;
   }
 
   template <ModelType M>
