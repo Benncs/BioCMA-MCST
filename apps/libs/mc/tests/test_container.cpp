@@ -7,6 +7,7 @@
 #include <mc/particles_container.hpp>
 #include <mc/traits.hpp>
 #include <mc/unit.hpp>
+#include <vector>
 template <ModelType M>
 void
 basic_test()
@@ -134,8 +135,20 @@ clean_test()
       });
   Kokkos::fence();
   KOKKOS_ASSERT(container.n_particles() == size);
+
+  // Same index can be drawn twice to_remove!=n_dead
+  // IMPORTANT: this can't happen in real simulation this is due to rng
+  // count manually which need to be droopped
+  std::size_t n_dead = 0;
+  Kokkos::parallel_reduce(
+      "count_dead",
+      size,
+      KOKKOS_LAMBDA(const int i, std::size_t& count) {
+        count += (container.status(i) != MC::Status::Idle) ? 1 : 0;
+      },
+      n_dead);
   container.remove_inactive_particles(to_remove);
-  KOKKOS_ASSERT(container.n_particles() == size - to_remove);
+  KOKKOS_ASSERT(container.n_particles() == size - n_dead);
 }
 
 template <ModelType M>
@@ -155,8 +168,100 @@ clean_test_and_shrink()
       });
   Kokkos::fence();
   KOKKOS_ASSERT(container.n_particles() == size);
+
+  // Same index can be drawn twice to_remove!=n_dead
+  // IMPORTANT: this can't happen in real simulation this is due to rng
+  // count manually which need to be droopped
+  std::size_t n_dead = 0;
+  Kokkos::parallel_reduce(
+      "count_dead",
+      size,
+      KOKKOS_LAMBDA(const int i, std::size_t& count) {
+        count += (container.status(i) != MC::Status::Idle) ? 1 : 0;
+      },
+      n_dead);
+  container.remove_inactive_particles(to_remove);
+  KOKKOS_ASSERT(container.n_particles() == size - n_dead);
+}
+
+template <ModelType M>
+void
+compact_test()
+{
+  // Particle i stores its id in model(i,0),
+  // every third particle dies Survivors must be exactly the idle ones.
+  const std::size_t size = 1000;
+  const std::size_t to_remove = (size + 2) / 3;
+  MC::ParticlesContainer<M> container(MC::load_tuning_constant(), size);
+  Kokkos::parallel_for(
+      "set_id", size, KOKKOS_LAMBDA(const int i) {
+        container.model(i, 0) = static_cast<typename M::FloatType>(i);
+        if (i % 3 == 0)
+        {
+          container.status(i) = MC::Status::Dead;
+        }
+      });
+  Kokkos::fence();
   container.remove_inactive_particles(to_remove);
   KOKKOS_ASSERT(container.n_particles() == size - to_remove);
+
+  // Check that remaining particle are the correct ones
+  {
+    const auto model = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace(),
+                                                           container.model);
+    const auto status = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace(),
+                                                            container.status);
+    std::vector<bool> seen(size, false);
+    for (std::size_t i = 0; i < container.n_particles(); ++i)
+    {
+      const auto id = static_cast<std::size_t>(model(i, 0));
+      KOKKOS_ASSERT(status(i) == MC::Status::Idle);
+      KOKKOS_ASSERT(id < size && id % 3 != 0 && !seen[id]);
+      seen[id] = true; // This ensure that the id has not been duplicated during
+                       // compaction
+    }
+  }
+}
+
+template <ModelType M>
+void
+merge_status_test()
+{
+  // Removed particles keep their status after n_used: newborns merged on
+  // these slots must be Idle
+  const std::size_t size = 1000;
+  const std::size_t to_remove = 10;
+  const std::size_t ndiv = 10;
+  MC::ParticlesContainer<M> container(MC::load_tuning_constant(), size);
+  Kokkos::parallel_for(
+      "killparticle", to_remove, KOKKOS_LAMBDA(const int i) {
+        container.status(size - 1 - i) = MC::Status::Dead;
+      });
+  Kokkos::fence();
+  container.remove_inactive_particles(to_remove);
+  KOKKOS_ASSERT(container.n_particles() == size - to_remove);
+
+  MC::pool_type rng;
+  Kokkos::parallel_for(
+      "register", ndiv, KOKKOS_LAMBDA(const int i) {
+        KOKKOS_ASSERT(container.register_division(i));
+      });
+  Kokkos::fence();
+  Kokkos::parallel_for(
+      "spawn", ndiv, KOKKOS_LAMBDA(const int i) {
+        container.handle_division(0, rng, i);
+      });
+  Kokkos::fence();
+  container.merge_buffer(0.);
+  {
+    const auto status = Kokkos::create_mirror_view_and_copy(Kokkos::HostSpace(),
+                                                            container.status);
+    for (std::size_t i = 0; i < container.n_particles(); ++i)
+    {
+      KOKKOS_ASSERT(status(i) == MC::Status::Idle);
+    }
+  }
+  KOKKOS_ASSERT(container.n_particles() == size - to_remove + ndiv);
 }
 
 int
@@ -168,6 +273,8 @@ main()
   merge_test<DefaultModel>();
   clean_test<DefaultModel>();
   clean_test_and_shrink<DefaultModel>();
+  compact_test<DefaultModel>();
+  merge_status_test<DefaultModel>();
 }
 
 // int
