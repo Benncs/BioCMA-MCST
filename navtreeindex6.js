@@ -1,5 +1,6 @@
 var NAVTREEINDEX6 =
 {
+"namespaceModels_1_1Stoichiometry.html#a213e08f6ba45c9336959bde0e1f2b1b8":[2,0,12,3,0],
 "namespaceModels_1_1Stoichiometry.html#a24de86cec683a97db34a193d64960fc6":[2,0,12,3,5],
 "namespaceModels_1_1Stoichiometry.html#a861038ff8300cd9b852526033974e271":[2,0,12,3,11],
 "namespaceModels_1_1Stoichiometry.html#a8a9360dd19bd074706c1a80c158e6346":[2,0,12,3,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX6 =
 "structApi_1_1SimulationInstance.html#ab6aa2713cc7da5e3099b18dd7eab9418":[4,0,0,0,34],
 "structApi_1_1SimulationInstance.html#ab938dea3b413538bfdaa40daa5d122a2":[2,0,0,0,11],
 "structApi_1_1SimulationInstance.html#ab938dea3b413538bfdaa40daa5d122a2":[4,0,0,0,11],
-"structApi_1_1SimulationInstance.html#abdcc3b78881f75bd8fa06815ea08bd08":[2,0,0,0,14],
-"structApi_1_1SimulationInstance.html#abdcc3b78881f75bd8fa06815ea08bd08":[4,0,0,0,14]
+"structApi_1_1SimulationInstance.html#abdcc3b78881f75bd8fa06815ea08bd08":[2,0,0,0,14]
 };
