@@ -149,36 +149,37 @@ template <ModelType M> struct ContributionFunctor
         Kokkos::LayoutStride(m_particles.n_particles(), 0, n_c, 1));
     const ScratchView sums(team.team_scratch(0), p, n_c);
 
-    Kokkos::parallel_for(Kokkos::TeamThreadRange(team, 0, p),
-                         [&](const std::size_t tid)
-                         {
-                           for (std::size_t j = 0; j < n_c; ++j)
-                           {
-                             sums(tid, j) = 0;
-                           }
-                           for (std::size_t k = 0; k < m; ++k)
-                           {
-                             const std::size_t base = tid + k * p;
-                             const std::size_t flat_index = p0 + base;
-                             if (base >= upper_bound)
-                             {
-                               break;
-                             }
-                             if (status(flat_index) != MC::Status::Idle)
-                             {
-                               continue;
-                             }
-                             // Position is always 0 in 0D
-                             update_particle(contribs, flat_index, 0);
-                             const auto weight
-                                 = m_particles.get_weight(flat_index);
-                             for (std::size_t j = 0; j < n_c; ++j)
-                             {
-                               sums(tid, j) += static_cast<float_type>(
-                                   weight * contribs(flat_index, j));
-                             }
-                           }
-                         });
+    Kokkos::parallel_for(
+        Kokkos::TeamThreadRange(team, 0, p),
+        [&](const std::size_t tid)
+        {
+          Kokkos::parallel_for(Kokkos::ThreadVectorRange(team, 0, n_c),
+                               [&](const std::size_t j) { sums(tid, j) = 0; });
+          for (std::size_t k = 0; k < m; ++k)
+          {
+            const std::size_t base = tid + k * p;
+            const std::size_t flat_index = p0 + base;
+            if (base >= upper_bound)
+            {
+              break;
+            }
+            if (status(flat_index) != MC::Status::Idle)
+            {
+              continue;
+            }
+            // Vector lanes share the thread: the particle is updated once
+            // Position is always 0 in 0D
+            Kokkos::single(Kokkos::PerThread(team),
+                           [&]() { update_particle(contribs, flat_index, 0); });
+            const auto weight = m_particles.get_weight(flat_index);
+            Kokkos::parallel_for(Kokkos::ThreadVectorRange(team, 0, n_c),
+                                 [&](const std::size_t j)
+                                 {
+                                   sums(tid, j) += static_cast<float_type>(
+                                       weight * contribs(flat_index, j));
+                                 });
+          }
+        });
 
     team.team_barrier();
 
@@ -241,7 +242,10 @@ template <ModelType M> struct ContributionFunctor
             }
 
             const auto pos = positions(flat_index);
-            update_particle(contribs, flat_index, pos);
+            // Vector lanes share the thread: the particle is updated once
+            Kokkos::single(Kokkos::PerThread(team),
+                           [&]()
+                           { update_particle(contribs, flat_index, pos); });
             const double weight = m_particles.get_weight(flat_index);
             Kokkos::parallel_for(Kokkos::ThreadVectorRange(team, 0, M::n_c),
                                  [&](const int i)
@@ -267,8 +271,11 @@ template <ModelType M> struct ContributionFunctor
     const std::size_t i0 = team.league_rank() * N;
     const auto upper_bound = ((i0 + N) >= n_division) ? n_division - i0 : N;
 
+    // Divisions are independent
+    // vectorange automatically spread over threads and vector lanes for gpu
+    // On cpu thread and vector range result in the same implementation
     Kokkos::parallel_for(
-        Kokkos::TeamThreadRange(team, 0, upper_bound),
+        Kokkos::TeamVectorRange(team, 0, upper_bound),
         [&](const std::size_t i)
         { m_particles.handle_division(current_time, random_pool, i0 + i); });
   }

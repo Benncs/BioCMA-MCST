@@ -298,6 +298,11 @@ namespace Simulation::KernelInline
         league_size = Common::c_league_size(n_particle, npt);
         static_assert(ConstWeightModelType<Model>,
                       "ModelType:Constapply_weight()");
+
+        // Kokkos may pad each scratch allocation up to ALIGN bytes
+        constexpr std::size_t scratch_align
+            = ComputeSpace::scratch_memory_space::ALIGN;
+
         if (f_multi_compartment)
         {
 
@@ -306,6 +311,7 @@ namespace Simulation::KernelInline
                     model_space, league_size, Kokkos::AUTO(), Kokkos::AUTO())
                     .set_scratch_size(
                         0,
+                        Kokkos::PerTeam(scratch_align),
                         Kokkos::PerThread(sizeof(typename Model::FloatType)
                                           * Model::n_c));
           Kokkos::parallel_for(
@@ -318,6 +324,7 @@ namespace Simulation::KernelInline
                     model_space, league_size, Kokkos::AUTO(), Kokkos::AUTO())
                     .set_scratch_size(
                         0,
+                        Kokkos::PerTeam(2 * scratch_align),
                         Kokkos::PerThread((sizeof(typename ContributionFunctor<
                                                   Model>::float_type)
                                            + sizeof(typename Model::FloatType))

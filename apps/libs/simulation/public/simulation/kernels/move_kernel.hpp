@@ -230,34 +230,44 @@ namespace Simulation::KernelInline
           Kokkos::TeamThreadRange(team, 0, p),
           [&](const std::size_t tid, std::size_t& moved_count)
           {
-            auto gen = rp.get_state();
+            // Vector lanes share the thread: lane 0 draws and updates, the
+            // result is broadcast so every lane reduces the same value
+            std::size_t thread_value = 0;
+            Kokkos::single(
+                Kokkos::PerThread(team),
+                [&](std::size_t& local_moved)
+                {
+                  auto gen = rp.get_state();
 
-            for (std::size_t k = 0; k < m; ++k)
-            {
-              const std::size_t idx = tid + k * p; // stride p
+                  for (std::size_t k = 0; k < m; ++k)
+                  {
+                    const std::size_t idx = tid + k * p; // stride p
 
-              if (idx >= upper_bound)
-              {
-                break;
-              }
-              const std::size_t flat_index = p0 + idx;
+                    if (idx >= upper_bound)
+                    {
+                      break;
+                    }
+                    const std::size_t flat_index = p0 + idx;
 
-              if (status(flat_index) != MC::Status::Idle)
-              {
-                continue;
-              }
+                    if (status(flat_index) != MC::Status::Idle)
+                    {
+                      continue;
+                    }
 
-              bool moved = false;
-              const std::size_t next
-                  = next_compartment(positions(flat_index), proba, gen, moved);
-              if (moved)
-              {
-                positions(flat_index) = next;
-                ++moved_count;
-              }
-            }
+                    bool moved = false;
+                    const std::size_t next = next_compartment(
+                        positions(flat_index), proba, gen, moved);
+                    if (moved)
+                    {
+                      positions(flat_index) = next;
+                      ++local_moved;
+                    }
+                  }
 
-            rp.free_state(gen);
+                  rp.free_state(gen);
+                },
+                thread_value);
+            moved_count += thread_value;
           },
           team_move_count);
 
@@ -333,47 +343,59 @@ namespace Simulation::KernelInline
           Kokkos::TeamThreadRange(team, 0, p),
           [&](const std::size_t tid, MoveLeaveTally& acc)
           {
-            auto gen = rp.get_state();
-
-            for (std::size_t k = 0; k < m; ++k)
-            {
-              const std::size_t idx = tid + k * p; // stride p
-
-              if (idx >= upper_bound)
-              {
-                break;
-              }
-              const std::size_t flat_index = p0 + idx;
-
-              const bool is_idle = status(flat_index) == MC::Status::Idle;
-              std::size_t position = positions(flat_index);
-
-              if (is_idle)
-              {
-                bool moved = false;
-                const std::size_t next
-                    = next_compartment(position, proba, gen, moved);
-                // Only movers write back. Most particles stay put in a
-                // step, so an unconditional store dirties every cache line of
-                // `positions` to rewrite the value it already held.
-                if (moved)
+            // Vector lanes share the thread lane 0 draws and updates, the
+            // result is broadcast so every lane reduces the same value
+            MoveLeaveTally thread_value{ 0, 0 };
+            Kokkos::single(
+                Kokkos::PerThread(team),
+                [&](MoveLeaveTally& local_tally)
                 {
-                  positions(flat_index) = next;
-                  position = next;
-                  ++acc.moved;
-                }
-              }
+                  auto gen = rp.get_state();
 
-              // Only idle particles may exit: an already-Exit one in an
-              // outlet compartment would otherwise be recounted every step
-              // and overshoot inactive_counter.
-              if (is_idle)
-              {
-                handle_exit_at(flat_index, lf, position, gen, acc.dead);
-              }
-            }
+                  for (std::size_t k = 0; k < m; ++k)
+                  {
+                    const std::size_t idx = tid + k * p; // stride p
 
-            rp.free_state(gen);
+                    if (idx >= upper_bound)
+                    {
+                      break;
+                    }
+                    const std::size_t flat_index = p0 + idx;
+
+                    const bool is_idle = status(flat_index) == MC::Status::Idle;
+                    std::size_t position = positions(flat_index);
+
+                    if (is_idle)
+                    {
+                      bool moved = false;
+                      const std::size_t next
+                          = next_compartment(position, proba, gen, moved);
+                      // Only movers write back. Most particles stay put in a
+                      // step, so an unconditional store dirties every cache
+                      // line of `positions` to rewrite the value it already
+                      // held.
+                      if (moved)
+                      {
+                        positions(flat_index) = next;
+                        position = next;
+                        ++local_tally.moved;
+                      }
+                    }
+
+                    // Only idle particles may exit: an already-Exit one in an
+                    // outlet compartment would otherwise be recounted every
+                    // step and overshoot inactive_counter.
+                    if (is_idle)
+                    {
+                      handle_exit_at(
+                          flat_index, lf, position, gen, local_tally.dead);
+                    }
+                  }
+
+                  rp.free_state(gen);
+                },
+                thread_value);
+            acc += thread_value;
           },
           team_tally);
 
@@ -450,29 +472,40 @@ namespace Simulation::KernelInline
           Kokkos::TeamThreadRange(team_handle, 0, p),
           [&](const std::size_t tid, std::size_t& dead_count)
           {
-            auto gen = rp.get_state();
+            // Vector lanes share the thread: lane 0 draws and updates, the
+            // result is broadcast so every lane reduces the same value
+            std::size_t thread_value = 0;
+            Kokkos::single(
+                Kokkos::PerThread(team_handle),
+                [&](std::size_t& local_dead)
+                {
+                  auto gen = rp.get_state();
 
-            for (std::size_t k = 0; k < m; ++k)
-            {
-              const std::size_t idx = tid + k * p; // stride p
+                  for (std::size_t k = 0; k < m; ++k)
+                  {
+                    const std::size_t idx = tid + k * p; // stride p
 
-              if (idx >= upper_bound)
-              {
-                break;
-              }
-              const std::size_t flat_index = p0 + idx;
+                    if (idx >= upper_bound)
+                    {
+                      break;
+                    }
+                    const std::size_t flat_index = p0 + idx;
 
-              if (status(flat_index) != MC::Status::Idle)
-              {
-                continue;
-              }
-              const double r = gen.drand(0., 1.);
-              perform_exit(
-                  probability_leaving<decltype(r), precision_tag>(r, lambda),
-                  flat_index,
-                  dead_count);
-            }
-            rp.free_state(gen);
+                    if (status(flat_index) != MC::Status::Idle)
+                    {
+                      continue;
+                    }
+                    const double r = gen.drand(0., 1.);
+                    perform_exit(
+                        probability_leaving<decltype(r), precision_tag>(r,
+                                                                        lambda),
+                        flat_index,
+                        local_dead);
+                  }
+                  rp.free_state(gen);
+                },
+                thread_value);
+            dead_count += thread_value;
           },
           team_dead_count);
 
