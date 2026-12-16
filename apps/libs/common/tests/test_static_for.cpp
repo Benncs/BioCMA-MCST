@@ -51,7 +51,6 @@ test_static_for_same_as_loop()
         static_sum += x[k] * x[k];
       });
 
-
   assert(std::abs(static_sum - loop_sum) <= 1e-12 * std::abs(loop_sum));
 }
 

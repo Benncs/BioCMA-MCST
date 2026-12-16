@@ -241,15 +241,16 @@ template <ModelType M> struct ContributionFunctor
 
             const double weight = m_particles.get_weight(flat_index);
             const auto pos = positions(flat_index);
-            Kokkos::parallel_for(
-                Kokkos::ThreadVectorRange(team, 0, M::n_c),
-                [&](const int i)
-                {
-                  const int j = (i + first_species < M::n_c)
-                                    ? i + first_species
-                                    : i + first_species - M::n_c;
-                  access(j, pos) += weight * contribs(flat_index, j);
-                });
+            Kokkos::parallel_for(Kokkos::ThreadVectorRange(team, 0, M::n_c),
+                                 [&](const int i)
+                                 {
+                                   const int j
+                                       = (i + first_species < M::n_c)
+                                             ? i + first_species
+                                             : i + first_species - M::n_c;
+                                   access(j, pos)
+                                       += weight * contribs(flat_index, j);
+                                 });
           }
         });
   }

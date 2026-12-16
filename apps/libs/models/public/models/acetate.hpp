@@ -177,7 +177,7 @@ namespace Models
     /// Monod affinity constants [kg/m^3]
     // Fluxes of one cell are ~1e-19 kg/s: computed in pg (1e-15 kg) so that
     // products with small concentrations stay normal floats
-    MODEL_CONSTANT FloatType mass_scale = 1e15F; // pg/kg
+    MODEL_CONSTANT FloatType mass_scale = 1e15F;                        // pg/kg
     MODEL_CONSTANT FloatType lin_density_pg = lin_density * mass_scale; // pg/m
     MODEL_CONSTANT FloatType k_s = 1e-3;
     /// Anane et. al 2017 (Biochem. Eng. J).
