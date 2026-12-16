@@ -29,6 +29,12 @@ namespace
       self.flow = x.f0 + t * x.df;
     }
 
+    inline void
+    operator()(Simulation::Feed::Pulse& x) const noexcept
+    {
+      self.flow = (std::fmod(t, x.period) < x.t_on) ? x.f_on : x.f_off;
+    }
+
     template <typename T>
     inline void
     operator()(T& x) const noexcept
@@ -84,6 +90,10 @@ namespace
   template <> struct typeDispatcher<Simulation::Feed::Exponential>
   {
     static constexpr FeedType type = FeedType::Exponential;
+  };
+  template <> struct typeDispatcher<Simulation::Feed::Pulse>
+  {
+    static constexpr FeedType type = FeedType::Pulse;
   };
 } // namespace
 
@@ -155,6 +165,27 @@ namespace Simulation::Feed
                        input_position,
                        _ouput_position,
                        set_output);
+  }
+
+  FeedDescriptor
+  FeedFactory::pulse(double f_on,
+                     double f_off,
+                     double period,
+                     double t_on,
+                     double concentration,
+                     std::size_t species_index,
+                     std::size_t input_position,
+                     std::optional<std::size_t> _ouput_position,
+                     bool set_output)
+  {
+    return gen_factory(
+        Pulse{ .f_on = f_on, .f_off = f_off, .period = period, .t_on = t_on },
+        f_on,
+        concentration,
+        species_index,
+        input_position,
+        _ouput_position,
+        set_output);
   }
 
   std::vector<FeedDescriptor>
