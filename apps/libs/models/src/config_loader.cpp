@@ -82,6 +82,14 @@ namespace Models
                                static_cast<Acetate::FloatType>(0.5));
   }
 
+  Monod::Config
+  Monod::get_config([[maybe_unused]] const ExecInfo& info,
+                    [[maybe_unused]] const std::size_t n)
+  {
+    return Common::read_env_or("BIOMC_MONOD_SYNCHRO",
+                               static_cast<Monod::FloatType>(0));
+  }
+
   bool FixedLength::use_contribs
       = Common::read_env_or("BIOMC_USE_CONTRIBD", true);
 
