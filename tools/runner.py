@@ -41,7 +41,7 @@ def get_executable(instal: str, mpi: bool = True):
     if instal:
         return f"/opt/biomc/{appname}"
     else:
-        return f"{ROOT}/builddir/host/apps/cli/{appname}"
+        return f"{ROOT}/builddir/test/apps/cli/{appname}"
 
 
 def mk_parser():
@@ -120,7 +120,7 @@ def main():
     )
 
     if cli_args.serde is True:
-        command += "-serde " + "./results/prepbatch/prepbatch_serde_ "
+        command += "-serde " + "/tmp/debug_serde_ "
 
         # if(cli_args.use_mpi):
         #     input("confirm force?")

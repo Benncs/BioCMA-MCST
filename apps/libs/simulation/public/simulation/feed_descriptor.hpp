@@ -19,9 +19,9 @@ enum class FeedType : std::uint8_t
   Constant,
   Exponential,
   Linear,
+  Pulse,
   // DelayedConstant,
   // Step,
-  // Pulse,
   // Custom
 };
 
@@ -51,6 +51,14 @@ namespace Simulation::Feed
     double df;
   };
 
+  struct Pulse
+  {
+    double f_on;
+    double f_off;
+    double period;
+    double t_on;
+  };
+
   // struct DelayedConstant
   // {
   //   double t_init;
@@ -78,7 +86,7 @@ namespace Simulation::Feed
   // using FeedTypeVariant
   //     = std::variant<Constant, Step, Pulse, Custom, DelayedConstant>;
 
-  using FeedTypeVariant = std::variant<Constant, Linear, Exponential>;
+  using FeedTypeVariant = std::variant<Constant, Linear, Exponential, Pulse>;
 
   FeedType get_type(const FeedTypeVariant& v);
 
@@ -119,6 +127,17 @@ namespace Simulation::Feed
                                  std::optional<std::size_t> _ouput_position
                                  = std::nullopt,
                                  bool set_output = true);
+
+    static FeedDescriptor pulse(double f_on,
+                                double f_off,
+                                double period,
+                                double t_on,
+                                double concentration,
+                                std::size_t species_index,
+                                std::size_t input_position,
+                                std::optional<std::size_t> _ouput_position
+                                = std::nullopt,
+                                bool set_output = true);
 
     static std::vector<FeedDescriptor> gas_feed(double concentration,
                                                 std::size_t species_index,

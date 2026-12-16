@@ -1,212 +1,220 @@
-#include "api/results.hpp"
-#include "simulation/mass_transfer.hpp"
 #include <api/api.hpp>
 #include <api/api_raw.h>
+#include <api/results.hpp>
 #include <common/console.hpp>
-#include <core/scalar_factory.hpp>
 #include <cstddef>
 #include <cstdlib>
-#include <exception>
 #include <memory>
 #include <optional>
 #include <pybind11/cast.h>
 #include <pybind11/detail/common.h>
-#include <pybind11/numpy.h>
+#include <pybind11/gil.h>
 #include <pybind11/pybind11.h>
 #include <pybind11/pytypes.h>
-#include <pybind11/stl.h>
 #include <simulation/feed_descriptor.hpp>
+#include <simulation/mass_transfer.hpp>
 #include <stdexcept>
 #include <string>
-#include <sys/select.h>
-#include <tuple>
+// TODO check if we can really remove these headers
+// #include <core/scalar_factory.hpp>
+// #include <tuple>
+// #include <exception>
+#include <pybind11/numpy.h>
+#include <pybind11/stl.h>
+// #include <sys/select.h>
 namespace py = pybind11;
 
-std::string
-wrap_repr(const wrap_c_param_t& m)
+namespace
 {
-  char* repr = nullptr;
-  repr_user_param(&m, &repr); // This function perform dynamic allocation
-  std::string result(repr);   // Create a std::string from the char*
-  free(repr);                 // NOLINT free the allocated memory
-  return result;              // Return the string representation
-}
-
-namespace PythonBindings
-{
-  auto
-  init_handle(const std::vector<std::string>& args,
-              std::optional<std::size_t> sim_id)
+  std::string
+  wrap_repr(const wrap_c_param_t& m)
   {
-    std::vector<const char*> c_args;
-    c_args.reserve(args.size());
-    for (const auto& arg : args)
+    char* repr = nullptr;
+    repr_user_param(&m, &repr); // This function perform dynamic allocation
+    std::string result(repr);   // Create a std::string from the char*
+    free(repr);                 // NOLINT free the allocated memory
+    return result;              // Return the string representation
+  }
+
+  namespace PythonBindings
+  {
+    auto
+    init_handle(const std::vector<std::string>& args,
+                std::optional<std::size_t> sim_id)
     {
-      c_args.push_back(arg.c_str());
+      std::vector<const char*> c_args;
+      c_args.reserve(args.size());
+      for (const auto& arg : args)
+      {
+        c_args.push_back(arg.c_str());
+      }
+      auto opt
+          = Api::SimulationInstance::init(static_cast<int>(c_args.size()),
+                                          const_cast<char**>(c_args.data()),
+                                          sim_id);
+      if (opt.has_value())
+      {
+
+        auto* ptr = opt.value().release();
+        // Set logger only if host rank
+        if (ptr->get_exec_info().current_rank == 0)
+        {
+          auto logger = std::make_shared<IO::Console>();
+          logger->toggle_all();
+          ptr->set_logger(logger);
+        }
+
+        return std::shared_ptr<Api::SimulationInstance>(ptr);
+      }
+      throw std::runtime_error("Simulation handle initialisation failed");
     }
-    auto opt = Api::SimulationInstance::init(static_cast<int>(c_args.size()),
-                                             const_cast<char**>(c_args.data()),
-                                             sim_id);
-    if (opt.has_value())
+
+    void
+    exec(std::shared_ptr<Api::SimulationInstance>& handle)
+    {
+      pybind11::gil_scoped_release release; // TODO check if really usefull ?
+      const auto ret = handle->exec();
+      pybind11::gil_scoped_acquire acquire;
+      if (ret.invalid())
+      {
+        throw std::runtime_error(ret.get());
+      }
+    }
+
+    void
+    apply(std::shared_ptr<Api::SimulationInstance>& handle, bool to_load)
+    {
+      const auto rc = handle->apply(to_load);
+
+      if (rc.invalid())
+      {
+        throw std::runtime_error(rc.get());
+      }
+    }
+
+    auto
+    register_cma_path(std::shared_ptr<Api::SimulationInstance>& handle,
+                      const std::string& cma_path)
     {
 
-      auto* ptr = opt.value().release();
-      // Set logger only if host rank
-      if (ptr->get_exec_info().current_rank == 0)
+      const auto rc = handle->register_cma_path(cma_path);
+      if (rc.invalid())
       {
-        auto logger = std::make_shared<IO::Console>();
-        logger->toggle_all();
-        ptr->set_logger(logger);
+        throw std::runtime_error(rc.get());
+      }
+    }
+
+    void
+    set_initialiser_from_data(std::shared_ptr<Api::SimulationInstance>& handle,
+                              std::size_t n_species,
+                              const py::array_t<double_t>&& py_liquid,
+                              std::optional<py::array_t<double_t>>&& py_gas)
+
+    {
+      auto buf = py_liquid.request();
+      std::span<double> data(static_cast<double*>(buf.ptr), buf.size);
+      std::vector<double> liq(data.begin(), data.end());
+
+      std::optional<std::vector<double>> gas = std::nullopt;
+      if (py_gas.has_value())
+      {
+        auto buf = py_gas->request();
+        std::span<double> data(static_cast<double*>(buf.ptr), buf.size);
+        gas = std::vector<double>(data.begin(), data.end());
       }
 
-      return std::shared_ptr<Api::SimulationInstance>(ptr);
-    }
-    throw std::runtime_error("Simulation handle initialisation failed");
-  }
+      auto rc = handle->register_scalar_initiazer(Core::ScalarFactory::FullCase(
+          n_species, std::move(liq), std::move(gas)));
 
-  void
-  exec(std::shared_ptr<Api::SimulationInstance>& handle)
-  {
-    pybind11::gil_scoped_release release; // TODO check if really usefull ?
-    const auto ret = handle->exec();
-    pybind11::gil_scoped_acquire acquire;
-    if (ret.invalid())
+      if (rc.invalid())
+      {
+        throw std::runtime_error(rc.get());
+      }
+    }
+
+    auto
+    declare_parameter(auto& m)
     {
-      throw std::runtime_error(ret.get());
+      return py::class_<wrap_c_param_t>(m, "UserSimulationParam")
+          .def(py::init<>())
+          .def_readwrite("final_time", &wrap_c_param_t::final_time)
+          .def_readwrite("delta_time", &wrap_c_param_t::delta_time)
+          .def_readwrite("force_override", &wrap_c_param_t::force_override)
+          .def_readwrite("n_thread", &wrap_c_param_t::n_thread)
+          .def_readwrite("number_exported_result",
+                         &wrap_c_param_t::number_exported_result)
+          .def_readwrite("biomass_initial_concentration",
+                         &wrap_c_param_t::biomass_initial_concentration)
+          .def_readwrite("number_particle", &wrap_c_param_t::number_particle)
+          .def_readwrite("save_serde", &wrap_c_param_t::save_serde)
+          .def_readwrite("uniform_particle_init",
+                         &wrap_c_param_t::uniform_particle_init)
+          .def_readwrite("f_reaction", &wrap_c_param_t::f_reaction)
+          .def("__repr__", &wrap_repr)
+          // TODO Write unittest
+          .def(py::pickle(
+              [](const wrap_c_param_t& p) { // __getstate__
+                /* Return a tuple that fully encodes the state of the object */
+                return py::make_tuple(p.final_time,
+                                      p.delta_time,
+                                      p.force_override,
+                                      p.n_thread,
+                                      p.number_exported_result,
+                                      p.biomass_initial_concentration,
+                                      p.number_particle,
+                                      p.save_serde,
+                                      p.uniform_particle_init,
+                                      p.f_reaction);
+              },
+              [](const py::tuple& t) { // __setstate__
+                constexpr std::size_t n_attributes = 10;
+                if (t.size() != n_attributes)
+                {
+                  throw std::runtime_error("Pickle param invalid state, "
+                                           "different number of attributes");
+                }
+
+                /* Create a new C++ instance */
+                wrap_c_param_t p{};
+
+                // NOLINTBEGIN
+                // Be careful using array indexing
+                p.final_time = t[0].cast<double>();
+                p.delta_time = t[1].cast<double>();
+                p.force_override = static_cast<int>(t[2].cast<bool>());
+                p.n_thread = t[3].cast<int>();
+                p.number_exported_result = t[4].cast<int>();
+                p.biomass_initial_concentration = t[5].cast<double>();
+                p.number_particle = t[6].cast<int>();
+                p.save_serde = t[7].cast<int>();
+                p.uniform_particle_init = t[8].cast<int>();
+                p.f_reaction = t[9].cast<int>();
+                // NOLINTEND
+                return p;
+              }));
     }
-  }
 
-  void
-  apply(std::shared_ptr<Api::SimulationInstance>& handle, bool to_load)
-  {
-    const auto rc = handle->apply(to_load);
-
-    if (rc.invalid())
+    auto
+    register_mixture_composition(
+        std::shared_ptr<Api::SimulationInstance>& handle,
+        std::vector<std::string> names)
     {
-      throw std::runtime_error(rc.get());
-    }
-  }
 
-  auto
-  register_cma_path(std::shared_ptr<Api::SimulationInstance>& handle,
-                    const std::string& cma_path)
-  {
-
-    const auto rc = handle->register_cma_path(cma_path);
-    if (rc.invalid())
-    {
-      throw std::runtime_error(rc.get());
-    }
-  }
-
-  void
-  set_initialiser_from_data(std::shared_ptr<Api::SimulationInstance>& handle,
-                            std::size_t n_species,
-                            const py::array_t<double_t>&& py_liquid,
-                            std::optional<py::array_t<double_t>>&& py_gas)
-
-  {
-    auto buf = py_liquid.request();
-    std::span<double> data(static_cast<double*>(buf.ptr), buf.size);
-    std::vector<double> liq(data.begin(), data.end());
-
-    std::optional<std::vector<double>> gas = std::nullopt;
-    if (py_gas.has_value())
-    {
-      auto buf = py_gas->request();
-      std::span<double> data(static_cast<double*>(buf.ptr), buf.size);
-      gas = std::vector<double>(data.begin(), data.end());
-    }
-
-    auto rc = handle->register_scalar_initiazer(Core::ScalarFactory::FullCase(
-        n_species, std::move(liq), std::move(gas)));
-
-    if (rc.invalid())
-    {
-      throw std::runtime_error(rc.get());
-    }
-  }
-
-  auto
-  declare_parameter(auto& m)
-  {
-    return py::class_<wrap_c_param_t>(m, "UserSimulationParam")
-        .def(py::init<>())
-        .def_readwrite("final_time", &wrap_c_param_t::final_time)
-        .def_readwrite("delta_time", &wrap_c_param_t::delta_time)
-        .def_readwrite("force_override", &wrap_c_param_t::force_override)
-        .def_readwrite("n_thread", &wrap_c_param_t::n_thread)
-        .def_readwrite("number_exported_result",
-                       &wrap_c_param_t::number_exported_result)
-        .def_readwrite("biomass_initial_concentration",
-                       &wrap_c_param_t::biomass_initial_concentration)
-        .def_readwrite("number_particle", &wrap_c_param_t::number_particle)
-        .def_readwrite("save_serde", &wrap_c_param_t::save_serde)
-        .def_readwrite("uniform_particle_init",
-                       &wrap_c_param_t::uniform_particle_init)
-        .def_readwrite("f_reaction", &wrap_c_param_t::f_reaction)
-        .def("__repr__", &wrap_repr)
-        // TODO Write unittest
-        .def(py::pickle(
-            [](const wrap_c_param_t& p) { // __getstate__
-              /* Return a tuple that fully encodes the state of the object */
-              return py::make_tuple(p.final_time,
-                                    p.delta_time,
-                                    p.force_override,
-                                    p.n_thread,
-                                    p.number_exported_result,
-                                    p.biomass_initial_concentration,
-                                    p.number_particle,
-                                    p.save_serde,
-                                    p.uniform_particle_init,
-                                    p.f_reaction);
-            },
-            [](const py::tuple& t) { // __setstate__
-              constexpr std::size_t n_attributes = 10;
-              if (t.size() != n_attributes)
-              {
-                throw std::runtime_error("Pickle param invalid state, "
-                                         "different number of attributes");
-              }
-
-              /* Create a new C++ instance */
-              wrap_c_param_t p{};
-
-              // NOLINTBEGIN
-              // Be careful using array indexing
-              p.final_time = t[0].cast<double>();
-              p.delta_time = t[1].cast<double>();
-              p.force_override = static_cast<int>(t[2].cast<bool>());
-              p.n_thread = t[3].cast<int>();
-              p.number_exported_result = t[4].cast<int>();
-              p.biomass_initial_concentration = t[5].cast<double>();
-              p.number_particle = t[6].cast<int>();
-              p.save_serde = t[7].cast<int>();
-              p.uniform_particle_init = t[8].cast<int>();
-              p.f_reaction = t[9].cast<int>();
-              // NOLINTEND
-              return p;
-            }));
-  }
-
-  auto
-  register_mixture_composition(std::shared_ptr<Api::SimulationInstance>& handle,
-                               std::vector<std::string> names)
-  {
-
-    return handle->register_mixture_composition(names).match(
-        [](auto) { return 0; },
-        [&](auto err)
-        {
-          if (handle->get_logger())
+      return handle->register_mixture_composition(names).match(
+          [](auto) { return 0; },
+          [&](auto err)
           {
-            handle->get_logger()->error(err);
-          }
-          return -1;
-        });
-  }
+            if (handle->get_logger())
+            {
+              handle->get_logger()->error(err);
+            }
+            return -1;
+          });
+    }
 
-} // namespace PythonBindings
+  } // namespace PythonBindings
+
+}
 
 PYBIND11_MODULE(handle_module, m) // NOLINT (Pybind11 MACRO)
 {
@@ -501,6 +509,75 @@ PYBIND11_MODULE(handle_module, m) // NOLINT (Pybind11 MACRO)
       py::arg("handle"),
       py::arg("flow"),
       py::arg("df"),
+      py::arg("concentration_value"),
+      py::arg("species"),
+      py::arg("position"));
+
+  m.def(
+      "set_liquid_feed_pulse_fed_batch",
+      [](std::shared_ptr<Api::SimulationInstance>& handle,
+         double f_on,
+         double f_off,
+         double period,
+         double t_on,
+         double concentration,
+         std::size_t species,
+         std::size_t position)
+      {
+        // nullpot + false = fedbatch
+        auto fd = Simulation::Feed::FeedFactory::pulse(f_on,
+                                                       f_off,
+                                                       period,
+                                                       t_on,
+                                                       concentration,
+                                                       species,
+                                                       position,
+                                                       std::nullopt,
+                                                       false);
+
+        auto rc = handle->add_feed(fd, Phase::Liquid);
+
+        return static_cast<bool>(rc);
+      },
+      py::arg("handle"),
+      py::arg("f_on"),
+      py::arg("f_off"),
+      py::arg("period"),
+      py::arg("t_on"),
+      py::arg("concentration_value"),
+      py::arg("species"),
+      py::arg("position"));
+
+  m.def(
+      "set_liquid_feed_pulse",
+      [](std::shared_ptr<Api::SimulationInstance>& handle,
+         double f_on,
+         double f_off,
+         double period,
+         double t_on,
+         double concentration,
+         std::size_t species,
+         std::size_t position)
+      {
+        auto fd = Simulation::Feed::FeedFactory::pulse(f_on,
+                                                       f_off,
+                                                       period,
+                                                       t_on,
+                                                       concentration,
+                                                       species,
+                                                       position,
+                                                       position,
+                                                       true);
+
+        auto rc = handle->add_feed(fd, Phase::Liquid);
+
+        return static_cast<bool>(rc);
+      },
+      py::arg("handle"),
+      py::arg("f_on"),
+      py::arg("f_off"),
+      py::arg("period"),
+      py::arg("t_on"),
       py::arg("concentration_value"),
       py::arg("species"),
       py::arg("position"));

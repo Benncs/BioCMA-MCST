@@ -63,9 +63,9 @@ namespace Core
   }
 
   void
-  write_matrix_u64(std::string_view name,
-                   std::span<const uint64_t> values,
-                   bool compress)
+  DataExporter::write_matrix_u64(std::string_view name,
+                                 std::span<const uint64_t> values,
+                                 bool compress)
   {
   }
 

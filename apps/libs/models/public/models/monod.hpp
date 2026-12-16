@@ -1,13 +1,14 @@
 #ifndef __MODEL_MONOD_HPP__
 #define __MODEL_MONOD_HPP__
 
-#include "mc/macros.hpp"
-#include "models/utils.hpp"
 #include <Kokkos_MathematicalConstants.hpp>
+#include <common/execinfo.hpp>
 #include <mc/alias.hpp>
+#include <mc/macros.hpp>
 #include <mc/prng/prng_extension.hpp>
 #include <mc/traits.hpp>
-#include <optional>
+#include <models/utils.hpp>
+// #include <optional>
 
 namespace Models
 {
@@ -56,7 +57,9 @@ namespace Models
 
     using SelfParticle = MC::ParticlesModel<Self::n_var, Self::FloatType>;
     using SelfContribs = MC::ParticlesContribs<Self::n_c, Self::FloatType>;
-    using Config = std::nullopt_t;
+    /// Initial population, read on the host by get_config()
+    /// (BIOMC_MONOD_SYNCHRO): 1 synchronous, 0 asynchronous,
+    using Config = FloatType;
 
 
     /**
@@ -76,25 +79,23 @@ namespace Models
         c_linear_density(static_cast<FloatType>(1000), d_m); ///< Linear density of the biomass (kg/m), calculated from cell diameter
     // clang-format on
 
-    MODEL_CONSTANT auto initial_length_dist
-        = MC::Distributions::TruncatedNormal<FloatType>(
-            l_max_m * 0.75, l_max_m * 0.75 / 4, l_min_m, l_max_m);
+    /// Host side, see Config. Defined in config_loader.cpp
+    static Config get_config(const ExecInfo& info, std::size_t n);
 
     KOKKOS_INLINE_FUNCTION static void
     init([[maybe_unused]] const MC::pool_type& random_pool,
          [[maybe_unused]] std::size_t idx,
-         [[maybe_unused]] const SelfParticle& arr)
+         [[maybe_unused]] const SelfParticle& arr,
+         const Config& synchro)
     {
-      // Helper cause, initial_length_dist may not be captured in cuda context
-      // (FIXME)
-      static constexpr auto local_dist = initial_length_dist;
-
       const auto [l0, mu] = MC::sample_random_variables(
           random_pool,
-          [](auto& gen)
+          [synchro](auto& gen)
           {
-            const auto l0 = local_dist.draw(
-                gen); // Get initial fro given distribution (normal)
+            // synchronous: a = 0, l_min; asynchronous: uniform age, i.e.
+            // uniform length (linear elongation)
+            const FloatType u = (synchro != 0) ? 0.F : gen.frand(0.F, 1.F);
+            const auto l0 = l_min_m + u * (l_max_m - l_min_m);
             const auto mu = mu_max; // Set maximal for each cell mu_p
             return std::make_tuple(l0, mu);
           });
