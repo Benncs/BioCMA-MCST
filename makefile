@@ -2,16 +2,21 @@
 PWD=$(shell pwd)
 TARGET ?= model
 
-BUILD_DIR ?= builddir/test
+BUILD_DIR ?= builddir/host
 SRC_BD ?= apps/udf_model
-KOKKOS_FOLDER:=kokkos-5.1.1
+KOKKOS_FOLDER:=kokkos-5.3.0
 CXX ?= c++
 
 SRC := $(SRC_BD)/$(TARGET).cpp
 OUT := $(BUILD_DIR)/lib$(TARGET).so
 
+
+# Warning: Select de flags according the the target builddir
+# if builddir was build with debug flags, udf is debug
+# if builddir was build in release, build udf in release
 DEBUG_FLAGS := -g -O2 -DENABLE_KOKKOS_PROFILING -DDEBUG -DKOKKOS_ENABLE_DEBUG
 RELEASE_FLAGS :=  -O3 -DNDEBUG
+
 
 ADDITIONAL_FLAGS ?= ""
 
@@ -30,7 +35,7 @@ ERROR_FLAGS := -Wall -Wextra -Wpedantic -Winvalid-pch -Wshadow \
             # -Werror
 
 FLAGS := \
-	$(DEBUG_FLAGS) \
+	$(RELEASE_FLAGS) \
 	$(BIOMC_FLAGS)\
 	-fvisibility=hidden\
     -fdiagnostics-color=always \
