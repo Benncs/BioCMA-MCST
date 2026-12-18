@@ -5,6 +5,7 @@ cmtool/
 kokkos-*
 packagecache
 */
+!wrap_kokkos/
 kokkos_sampling/
 rcmtool
 

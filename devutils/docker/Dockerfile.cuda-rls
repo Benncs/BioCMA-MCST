@@ -9,6 +9,7 @@ COPY ./subprojects/highfive.wrap /app/subprojects/highfive.wrap
 COPY ./subprojects/rcmtool.wrap /app/subprojects/rcmtool.wrap
 COPY ./subprojects/eigen.wrap /app/subprojects/eigen.wrap
 COPY ./subprojects/kokkos_sampling.wrap /app/subprojects/kokkos_sampling.wrap
+COPY ./subprojects/wrap_kokkos /app/subprojects/wrap_kokkos
 COPY ./meson.build /app/meson.build
 COPY ./meson_options.txt /app/meson_options.txt
 COPY ./devutils/generate_model_loader.py /app/devutils/generate_model_loader.py

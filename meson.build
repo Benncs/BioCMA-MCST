@@ -1,7 +1,7 @@
 project(
     'biocma_mcst',
     'cpp',
-    version: '1.4.4',
+    version: '1.5.0',
     meson_version: '>= 1.8.0',
     default_options: ['warning_level=3', 'b_colorout=always', 'cpp_std=c++20', 'b_pch=false'],
 )
@@ -129,15 +129,20 @@ cpp_args = [cpp_args, '-DEIGEN_NO_CUDA=1']
 #add_global_arguments('-DEIGEN_DONT_PARALLELIZE',language:'cpp')
 
 cmake = import('cmake', required: true)
-if use_system_kokkos
-    __cmake_kokkos_dep__ = dependency(
-        'Kokkos',
-        method: 'cmake',
-        required: true,
-        components: ['kokkos'],
-        modules: ['Kokkos::kokkos'],
-    )
 
+# Same cmake project to fetch kokkos or to use the installed one
+kokkos_option = cmake.subproject_options()
+kokkos_option.add_cmake_defines({'CMAKE_CXX_STANDARD': '20'})
+kokkos_option.add_cmake_defines({'CMAKE_BUILD_TYPE': CMAKE_TYPE})
+kokkos_option.add_cmake_defines({'CMAKE_POSITION_INDEPENDENT_CODE': 'ON'})
+kokkos_option.add_cmake_defines({'USE_SYSTEM_KOKKOS': use_system_kokkos})
+if get_option('kokkos_root') != ''
+    kokkos_option.add_cmake_defines({'Kokkos_ROOT': get_option('kokkos_root')})
+endif
+kokkos_option.set_install(false)
+
+kokkos_compile_arg = []
+if use_system_kokkos
     #kokkos_compile_arg = ['-DKOKKOS_DEPENDENCE', '-Wno-unknown-pragmas']
     kokkos_compile_arg = ['-DKOKKOS_DEPENDENCE' ]
 
@@ -151,40 +156,20 @@ if use_system_kokkos
         ]
 
     endif
-
-    kokkos = declare_dependency(
-        dependencies: [__cmake_kokkos_dep__, omp, hwloc, thread_dep, dl_dep],
-        compile_args: kokkos_compile_arg,
-    )
 else
-
-    kokkos_option = cmake.subproject_options()
-    kokkos_option.add_cmake_defines({'CMAKE_CXX_STANDARD': '20'})
-    kokkos_option.add_cmake_defines({'CMAKE_BUILD_TYPE': CMAKE_TYPE})
     kokkos_option.add_cmake_defines({'Kokkos_ENABLE_OPENMP': 'ON'})
     kokkos_option.add_cmake_defines({'Kokkos_ENABLE_HWLOC': 'ON'})
-    kokkos_option.add_cmake_defines({'CMAKE_POSITION_INDEPENDENT_CODE': 'ON'})
     kokkos_option.add_cmake_defines({'Kokkos_ENABLE_DEPRECATED_CODE_4': 'OFF'})
     kokkos_option.add_cmake_defines({'Kokkos_ENABLE_IMPL_VIEW_LEGACY': 'OFF'})
     kokkos_option.add_cmake_defines({'Kokkos_ARCH_NATIVE': 'ON'})
-
-    kokkos_option.set_install(false)
-    sub_kokkos = cmake.subproject('kokkos', required: true, options: kokkos_option)
-
-    kokkos = declare_dependency(
-        dependencies: [
-            sub_kokkos.dependency('kokkos'),
-            sub_kokkos.dependency('kokkoscore'),
-            sub_kokkos.dependency('kokkossimd'),
-            sub_kokkos.dependency('kokkoscontainers'),
-            sub_kokkos.dependency('kokkosalgorithms'),
-            omp,
-            hwloc,
-            thread_dep,
-            dl_dep,
-        ],
-    )
 endif
+
+sub_kokkos = cmake.subproject('wrap_kokkos', required: true, options: kokkos_option)
+
+kokkos = declare_dependency(
+    dependencies: [sub_kokkos.dependency('KokkosWrapper'), omp, hwloc, thread_dep, dl_dep],
+    compile_args: kokkos_compile_arg,
+)
 
 kokkos_sampling = dependency('kokkos_sampling-1.0', required: true)
 # magic_enum= dependency('magic_enum', required: true)

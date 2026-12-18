@@ -5,6 +5,7 @@ option('model_list_name',type:'array',value: ['monod','fixed_length','simple_ace
 option('use_cuda', type: 'boolean', value: false)
 option('use_system_kokkos', type: 'boolean', value: false)
 option('use_kokkos_tools',type:'boolean',value:true)
+option('kokkos_root', type: 'string', value: '')
 
 # Targets
 option('build_udf', type : 'boolean', value : false)
