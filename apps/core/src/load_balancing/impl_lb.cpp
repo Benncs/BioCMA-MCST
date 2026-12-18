@@ -22,7 +22,7 @@ HostImportantLoadBalancer::HostImportantLoadBalancer(uint32_t s, double _alpha)
   {
     if (alpha <= 0)
     {
-      std::invalid_argument("Alpha should be strictly positive");
+      throw std::invalid_argument("Alpha should be strictly positive");
     }
   }
 }

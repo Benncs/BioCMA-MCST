@@ -66,9 +66,9 @@ namespace MC
   template <uint64_t Nc, FloatingPointType F>
   using ParticlesContribs
       = Kokkos::View<F* [Nc],
-                     ComputeSpace::array_layout,
-                     ComputeSpace,
-                     Kokkos::MemoryTraits<Kokkos::MemoryTraitsFlags::Restrict>>;
+                     Kokkos::LayoutStride,
+                     ComputeSpace::scratch_memory_space,
+                     Kokkos::MemoryTraits<Kokkos::Unmanaged>>;
 
   template <FloatingPointType F>
   using DynParticlesModel
@@ -80,9 +80,9 @@ namespace MC
   template <FloatingPointType F>
   using DynParticlesContribs
       = Kokkos::View<F**,
-                     ComputeSpace::array_layout,
-                     ComputeSpace,
-                     Kokkos::MemoryTraits<Kokkos::MemoryTraitsFlags::Restrict>>;
+                     Kokkos::LayoutStride,
+                     ComputeSpace::scratch_memory_space,
+                     Kokkos::MemoryTraits<Kokkos::Unmanaged>>;
 
   // NOLINTEND(hicpp-avoid-c-arrays,cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays)
 
@@ -116,6 +116,8 @@ namespace MC
 
     // Force layout left because iteration on age(i,0)->age(i,1) is never done
     // in compute kernel
+    // WARNING: t_ref stores absolute time in float -> ages (t - t_ref) carry
+    // up rounding error
     template <typename Exec>
     using ParticleAgesBase
         = Kokkos::View<float* [2], Kokkos::LayoutLeft, Exec>; // NOLINT
@@ -137,15 +139,16 @@ namespace MC
 
   struct LeavingFlow;
 
-  using ParticlePositions = Kokkos::View<uint64_t*, ComputeSpace>;
+  template <typename Exec>
+  using ParticlePositionT = Kokkos::View<uint64_t*, Exec>;
+
+  using ParticlePositions = ParticlePositionT<ComputeSpace>;
   using ParticleStatus = Kokkos::View<Status*, ComputeSpace>;
   template <FloatingPointType ftype>
   using ParticleWeigths = Kokkos::View<ftype*, ComputeSpace>;
-  using ParticleAges = ParticleAgesBase<ComputeSpace>;
+  // using ParticleAges = ParticleAgesBase<ComputeSpace>;
 
-  // using ParticleSamples = Kokkos::
-  //     View<Kokkos::Experimental::half_t**, Kokkos::LayoutRight,
-  //     ComputeSpace>;
+  using ParticleRefTime = ParticleAgesBase<ComputeSpace>;
 
   // V1.0-rc: LayoutRight seems to lead to better perf than Left for GPU
   using ParticleSamples
@@ -160,8 +163,10 @@ namespace MC
                         decltype(Kokkos::ALL),
                         std::size_t>;
 
-  using kernelContribution
-      = Kokkos::View<float**, Kokkos::LayoutLeft, MC::ComputeSpace, kernelMT>;
+  using ContributionType = double;
+
+  using kernelContribution = Kokkos::
+      View<ContributionType**, Kokkos::LayoutLeft, MC::ComputeSpace, kernelMT>;
 
   using ContributionView = decltype(Kokkos::Experimental::create_scatter_view(
       kernelContribution()));
@@ -176,6 +181,15 @@ namespace MC
 
   template <class ExecSpace, bool is_const>
   using VolumeView = std::conditional_t<
+      is_const,
+      Kokkos::View<const double*,
+                   ExecSpace,
+                   Kokkos::MemoryTraits<Kokkos::RandomAccess>>,
+      Kokkos::View<double*, ExecSpace>>;
+
+  /// d_t * flow / volume per compartment. Owned by ReactorDomain
+  template <class ExecSpace, bool is_const>
+  using MoveProbabilityView = std::conditional_t<
       is_const,
       Kokkos::View<const double*,
                    ExecSpace,

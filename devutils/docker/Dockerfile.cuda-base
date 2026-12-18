@@ -1,7 +1,7 @@
 FROM nvidia/cuda:12.6.0-devel-ubuntu24.04 AS cuda_base
 #FROM nvidia/cuda:13.0.1-devel-ubuntu24.04 AS cuda_base
 ARG LLVM_VERSION=20
-ARG KOKKOS_VERSION=4.7.01
+ARG KOKKOS_VERSION=5.3.0
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && \

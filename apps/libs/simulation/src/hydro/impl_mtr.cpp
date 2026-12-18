@@ -1,4 +1,4 @@
-#include "common/common.hpp"
+#include <common/common.hpp>
 #include <common/eigen_diag.hpp>
 #include <stdexcept>
 EIGEN_DIAG_PUSH
@@ -11,7 +11,6 @@ EIGEN_DIAG_POP
 #include <hydro/impl_mass_transfer.hpp>
 #include <scalar_simulation.hpp>
 #include <simulation/mass_transfer.hpp>
-
 namespace
 {
 
@@ -104,9 +103,10 @@ namespace Simulation::MassTransfer
     void
     flowmap_gas_liquid_mass_transfer(
         MassTransferProxy& mtr,
-        const Eigen::ArrayXXd& liquid_concentration,
-        const Eigen::ArrayXXd& gas_concentration,
-        const Eigen::MatrixXd& liquid_volume,
+        const double db,
+        [[maybe_unused]] const Eigen::ArrayXXd& liquid_concentration,
+        [[maybe_unused]] const Eigen::ArrayXXd& gas_concentration,
+        [[maybe_unused]] const Eigen::MatrixXd& liquid_volume,
         const CmaUtils::IterationStatePtrType& state)
     {
 
@@ -135,34 +135,20 @@ namespace Simulation::MassTransfer
       mtr.kla.row(1)
           = (kl_correlation(
                  schmidtnumber, kinematic_viscosity, energy_dissipation_array)
-             * get_interfacial_area(mtr.db, state))
+             * get_interfacial_area(db, state))
                 .transpose();
-
-      // FIXME impl_mtr with template doesn´t work with Eigen type deduction
-      mtr.mtr
-          = (mtr.kla
-             * (gas_concentration.colwise() * mtr.Henry - liquid_concentration))
-                .matrix()
-            * liquid_volume;
     }
 
     void
     fixed_kla_gas_liquid_mass_transfer(
-        MassTransferProxy& mtr,
-        const Eigen::ArrayXXd& liquid_concentration,
-        const Eigen::ArrayXXd& gas_concentration,
-        const Eigen::MatrixXd& liquid_volume,
-        const CmaUtils::IterationStatePtrType& state)
+        [[maybe_unused]] MassTransferProxy& mtr,
+        [[maybe_unused]] const Eigen::ArrayXXd& liquid_concentration,
+        [[maybe_unused]] const Eigen::ArrayXXd& gas_concentration,
+        [[maybe_unused]] const Eigen::MatrixXd& liquid_volume,
+        [[maybe_unused]] const CmaUtils::IterationStatePtrType& state)
     {
-      (void)state;
-      // mtr.mtr = impl_mtr(
-      //     mtr.kla, liquid_concentration, gas_concentration.colwise() *
-      //     mtr.Henry, liquid_volume);
-      mtr.mtr
-          = (mtr.kla
-             * (gas_concentration.colwise() * mtr.Henry - liquid_concentration))
-                .matrix()
-            * liquid_volume;
+      // kla is fixed at construction, mtr is computed by
+      // gas_liquid_mass_transfer
     }
 
     void
@@ -173,9 +159,15 @@ namespace Simulation::MassTransfer
         [[maybe_unused]] const Eigen::MatrixXd& liquid_volume,
         [[maybe_unused]] const CmaUtils::IterationStatePtrType& state)
     {
-      // const auto kla = state.infos.at("kla");
-      throw std::runtime_error(
-          "flowmap_kla_gas_liquid_mass_transfer: not implemented yet");
+      const auto kla_raw = state->get_misc("kla");
+
+      const Eigen::Map<Eigen::ArrayXd> kla = Eigen::Map<Eigen::ArrayXd>(
+          const_cast<double*>(kla_raw.data()), EIGEN_INDEX(kla_raw.size()));
+
+      assert(kla.size() == mtr.kla.cols() && "kla compartment size mtr check");
+
+      // kla: (n_species, n_compartment), same kla for every species
+      mtr.kla.rowwise() = kla.transpose();
     }
 
   } // namespace Impl

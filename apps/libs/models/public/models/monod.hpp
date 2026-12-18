@@ -1,13 +1,14 @@
 #ifndef __MODEL_MONOD_HPP__
 #define __MODEL_MONOD_HPP__
 
-#include "mc/macros.hpp"
-#include "models/utils.hpp"
 #include <Kokkos_MathematicalConstants.hpp>
+#include <common/execinfo.hpp>
 #include <mc/alias.hpp>
+#include <mc/macros.hpp>
 #include <mc/prng/prng_extension.hpp>
 #include <mc/traits.hpp>
-#include <optional>
+#include <models/utils.hpp>
+// #include <optional>
 
 namespace Models
 {
@@ -45,20 +46,25 @@ namespace Models
       phi_s_c,                     ///< Instantaneous glucose consumption rate
       __COUNT__ ///< Helper for determining the size of the variable list
     };
-
+    // Monod model consumes only glucose
+    MODEL_CONSTANT std::size_t n_c = 1;
     // clang-format off
     static constexpr std::size_t n_var = INDEX_FROM_ENUM(particle_var::__COUNT__);
     static constexpr std::string_view name = "monod";
     using uniform_weight = std::true_type; // Using type alias
     using Self = Monod;
     using FloatType = float;
-    using SelfParticle = MC::ParticlesModel<Self::n_var, Self::FloatType>;
-    using Config = std::nullopt_t;
-    
 
-    /** 
+    using SelfParticle = MC::ParticlesModel<Self::n_var, Self::FloatType>;
+    using SelfContribs = MC::ParticlesContribs<Self::n_c, Self::FloatType>;
+    /// Initial population, read on the host by get_config()
+    /// (BIOMC_MONOD_SYNCHRO): 1 synchronous, 0 asynchronous,
+    using Config = FloatType;
+
+
+    /**
     * @brief Model constants used in biomass growth and cell elongation
-    * 
+    *
     * These constants define various parameters for the model, including maximum growth rates,
     * cell size, and other metabolic factors. The units are specified in meters (m) unless otherwise indicated.
     */
@@ -69,29 +75,27 @@ namespace Models
     MODEL_CONSTANT FloatType l_min_m = l_max_m / 2.;   ///< Minimum cell length (m), half of maximum length
     MODEL_CONSTANT FloatType k_s = 1e-3;               ///< Monod constant for substrate concentration (m)
     MODEL_CONSTANT FloatType d_m = 0.6e-6;             ///< Cell diameter (m)
-    MODEL_CONSTANT FloatType lin_density = 
+    MODEL_CONSTANT FloatType lin_density =
         c_linear_density(static_cast<FloatType>(1000), d_m); ///< Linear density of the biomass (kg/m), calculated from cell diameter
     // clang-format on
 
-    MODEL_CONSTANT auto initial_length_dist
-        = MC::Distributions::TruncatedNormal<FloatType>(
-            l_max_m * 0.75, l_max_m * 0.75 / 4, l_min_m, l_max_m);
+    /// Host side, see Config. Defined in config_loader.cpp
+    static Config get_config(const ExecInfo& info, std::size_t n);
 
     KOKKOS_INLINE_FUNCTION static void
     init([[maybe_unused]] const MC::pool_type& random_pool,
          [[maybe_unused]] std::size_t idx,
-         [[maybe_unused]] const SelfParticle& arr)
+         [[maybe_unused]] const SelfParticle& arr,
+         const Config& synchro)
     {
-      // Helper cause, initial_length_dist may not be captured in cuda context
-      // (FIXME)
-      static constexpr auto local_dist = initial_length_dist;
-
       const auto [l0, mu] = MC::sample_random_variables(
           random_pool,
-          [](auto& gen)
+          [synchro](auto& gen)
           {
-            const auto l0 = local_dist.draw(
-                gen); // Get initial fro given distribution (normal)
+            // synchronous: a = 0, l_min; asynchronous: uniform age, i.e.
+            // uniform length (linear elongation)
+            const FloatType u = (synchro != 0) ? 0.F : gen.frand(0.F, 1.F);
+            const auto l0 = l_min_m + u * (l_max_m - l_min_m);
             const auto mu = mu_max; // Set maximal for each cell mu_p
             return std::make_tuple(l0, mu);
           });
@@ -121,42 +125,50 @@ namespace Models
 
     KOKKOS_INLINE_FUNCTION static MC::Status
     update([[maybe_unused]] const MC::pool_type& random_pool,
-           [[maybe_unused]] FloatType d_t,
-           [[maybe_unused]] std::size_t idx,
-           [[maybe_unused]] const SelfParticle& arr,
+           FloatType d_t,
+           std::size_t idx,
+           const SelfParticle& arr,
+           const SelfContribs& arr_contribs,
            const std::size_t position_index,
-           [[maybe_unused]] const MC::LocalConcentration& c)
+           const MC::LocalConcentration& c)
     {
-      const FloatType s = static_cast<FloatType>(
-          Kokkos::max(0., GET_CONCENTRATION(0)));  // Bounded
-      const FloatType mu = mu_max * s / (k_s + s); // Instantaneous mu from
-                                                   // Monod
+      constexpr FloatType inv_tau = 1.0 / tau_meta;
+
+      const auto s = GET_CLAMPED_CONCENTRATION_CAST(FloatType, 0);
+
+      auto& l = GET_PROPERTY(Self::particle_var::l);
+      auto& mu_p = GET_PROPERTY(Self::particle_var::mu_p);
+      const auto l0
+          = GET_PROPERTY(Self::particle_var::_init_only_cell_lenghtening);
+
+      // Instantaneous mu from Monod
+      const FloatType mu = mu_max * s / (k_s + s);
 
       // Efffective growth rate
-      const FloatType mu_eff
-          = Kokkos::min(GET_PROPERTY(Self::particle_var::mu_p), mu);
+      const FloatType mu_eff = Kokkos::min(mu_p, mu);
+      // Store only for being exported in 1/h
+      GET_PROPERTY(Self::particle_var::mue) = mu_eff * 3600.;
 
-      // Lengthening
-      GET_PROPERTY(Self::particle_var::l)
-          += d_t
-             * (mu_eff
-                * GET_PROPERTY(
-                    Self::particle_var::_init_only_cell_lenghtening));
-
-      // Growth rate
-      GET_PROPERTY(Self::particle_var::mu_p)
-          += d_t * (1.0 / tau_meta)
-             * (mu - GET_PROPERTY(Self::particle_var::mu_p));
-
-      // Store only for being exported
-      GET_PROPERTY(Self::particle_var::mue) = mu_eff;
+      const auto qs = mu_eff * l0;
 
       // Contributions
-      GET_PROPERTY(Self::particle_var::phi_s_c)
-          = -mu_eff * y_s_x * static_cast<FloatType>(mass(idx, arr));
+      // fix 2/12/2026: consumption is proportional to mass but not growth
+      // const auto phi_s
+      //     = -mu_eff * y_s_x * static_cast<FloatType>(mass(idx, arr));
+      const auto phi_s = -qs * y_s_x * lin_density;
 
-      return check_div(GET_PROPERTY(Self::particle_var::l),
-                       GET_PROPERTY(Self::particle_var::l_max));
+      GET_PROPERTY(Self::particle_var::phi_s_c) = phi_s;
+      GET_CONTRIBS(0) = phi_s;
+
+      // ODE
+
+      // Lengthening
+      l += d_t * qs;
+
+      // Growth rate
+      mu_p += d_t * inv_tau * (mu - mu_p);
+
+      return check_div(l, GET_PROPERTY(Self::particle_var::l_max));
     }
 
     KOKKOS_INLINE_FUNCTION static void
@@ -192,13 +204,6 @@ namespace Models
           = cell_lenghtening_value;
     }
 
-    static MC::ContribIndexBounds
-    get_bounds()
-    {
-      int begin = INDEX_FROM_ENUM(Self::particle_var::phi_s_c);
-      return { .begin = begin, .end = begin + 1 };
-    }
-
     static std::vector<std::string_view>
     names()
     {
@@ -211,6 +216,12 @@ namespace Models
       return { INDEX_FROM_ENUM(particle_var::l),
                INDEX_FROM_ENUM(particle_var::mu_p),
                INDEX_FROM_ENUM(particle_var::mue) };
+    }
+
+    static std::vector<std::string_view>
+    species()
+    {
+      return { "S" };
     }
   };
 

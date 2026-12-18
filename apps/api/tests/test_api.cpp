@@ -1,8 +1,8 @@
-#include <api/api.hpp>
-#include <optional>
-
 #include "common_test.hpp"
 #include "core/simulation_parameters.hpp"
+#include <api/api.hpp>
+#include <iostream>
+#include <optional>
 
 #define INIT Api::SimulationInstance::init(argc, argv);
 
@@ -46,7 +46,6 @@ test_exec_from_param(int argc, char** argv, std::string_view path)
 {
   auto handle = *INIT;
   assert(handle->register_parameters(gparams(path)));
-  handle->set_auto_mtr();
   assert(handle->apply(false));
   assert(handle->exec());
 }
@@ -55,7 +54,6 @@ void
 test_apply_from_param(int argc, char** argv, std::string_view path)
 {
   auto handle = *INIT;
-  handle->set_auto_mtr();
   assert(handle->register_parameters(gparams(path)));
   auto ret = handle->apply(false);
   if (!ret)
