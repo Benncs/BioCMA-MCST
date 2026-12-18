@@ -84,11 +84,14 @@ namespace WrapMPI
 
     auto _s3 = WrapMPI::send<size_t>(
         proba_leaving_flat.size(), rank, TagExchange::proba);
+    (void)_s3;
+
     int rc3 = WrapMPI::Async::send_v(
         requests[2], proba_leaving_flat, rank, TagExchange::proba, false);
 
     auto _s4 = WrapMPI::send<size_t>(
         liquid_neighbors_flat.size(), rank, TagExchange::neighbors);
+    (void)_s4;
     int rc4 = WrapMPI::Async::send_v(requests[3],
                                      liquid_neighbors_flat,
                                      rank,
