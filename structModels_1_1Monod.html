@@ -95,12 +95,14 @@ Public Types</h2></td></tr>
 <tr class="memitem:ac258b8a0d63256b003cd9fe0b3fc6a34" id="r_ac258b8a0d63256b003cd9fe0b3fc6a34"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac258b8a0d63256b003cd9fe0b3fc6a34">Self</a> = <a class="el" href="structModels_1_1Monod.html">Monod</a></td></tr>
 <tr class="memitem:a67330ad6d4003a24161c69e498b9261e" id="r_a67330ad6d4003a24161c69e498b9261e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67330ad6d4003a24161c69e498b9261e">FloatType</a> = float</td></tr>
 <tr class="memitem:ac59ab21157fb7e88e7c5144414ec383c" id="r_ac59ab21157fb7e88e7c5144414ec383c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac59ab21157fb7e88e7c5144414ec383c">SelfParticle</a> = <a class="el" href="namespaceMC.html#ace6c0a253dfddbd8b670c249931c4b9c">MC::ParticlesModel</a>&lt;<a class="el" href="#a5ff42328578baf308f8862499e657836">Self::n_var</a>, <a class="el" href="#a67330ad6d4003a24161c69e498b9261e">Self::FloatType</a>&gt;</td></tr>
-<tr class="memitem:a3ed74bdad017e678cfae9548bdfe3042" id="r_a3ed74bdad017e678cfae9548bdfe3042"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ed74bdad017e678cfae9548bdfe3042">SelfContribs</a> = <a class="el" href="namespaceMC.html#ac403e8ebe307314885107e70feb4d341">MC::ParticlesContribs</a>&lt;<a class="el" href="#aac801338fb89add6eabf1296457a4306">Self::n_c</a>, <a class="el" href="#a67330ad6d4003a24161c69e498b9261e">Self::FloatType</a>&gt;</td></tr>
-<tr class="memitem:a9eeedc4a1a785084c7e3d2f6bd023aa2" id="r_a9eeedc4a1a785084c7e3d2f6bd023aa2"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9eeedc4a1a785084c7e3d2f6bd023aa2">Config</a> = std::nullopt_t</td></tr>
+<tr class="memitem:a3ed74bdad017e678cfae9548bdfe3042" id="r_a3ed74bdad017e678cfae9548bdfe3042"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ed74bdad017e678cfae9548bdfe3042">SelfContribs</a> = <a class="el" href="namespaceMC.html#ab8cbff29d3acab94bc40618504011859">MC::ParticlesContribs</a>&lt;<a class="el" href="#aac801338fb89add6eabf1296457a4306">Self::n_c</a>, <a class="el" href="#a67330ad6d4003a24161c69e498b9261e">Self::FloatType</a>&gt;</td></tr>
+<tr class="memitem:a1f5e7c6ac13e876b27b62729e1632027" id="r_a1f5e7c6ac13e876b27b62729e1632027"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f5e7c6ac13e876b27b62729e1632027">Config</a> = <a class="el" href="#a67330ad6d4003a24161c69e498b9261e">FloatType</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a7c0700ad4d397ba5663b3eb36c488e9a" id="r_a7c0700ad4d397ba5663b3eb36c488e9a"><td class="memItemLeft" align="right" valign="top">static KOKKOS_INLINE_FUNCTION void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c0700ad4d397ba5663b3eb36c488e9a">init</a> (const <a class="el" href="namespaceMC.html#a7e53098724df8c06b90824f1567f6bc5">MC::pool_type</a> &amp;random_pool, std::size_t idx, const <a class="el" href="#ac59ab21157fb7e88e7c5144414ec383c">SelfParticle</a> &amp;arr)</td></tr>
+<tr class="memitem:af2f615beb8de11177c301b1812294fdd" id="r_af2f615beb8de11177c301b1812294fdd"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="#a1f5e7c6ac13e876b27b62729e1632027">Config</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af2f615beb8de11177c301b1812294fdd">get_config</a> (const <a class="el" href="structExecInfo.html">ExecInfo</a> &amp;info, std::size_t n)</td></tr>
+<tr class="memdesc:af2f615beb8de11177c301b1812294fdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Host side, see <a class="el" href="#a1f5e7c6ac13e876b27b62729e1632027">Config</a>. Defined in config_loader.cpp.  <br /></td></tr>
+<tr class="memitem:a506878484e06d7bbe61fb1f54ed6a3f9" id="r_a506878484e06d7bbe61fb1f54ed6a3f9"><td class="memItemLeft" align="right" valign="top">static KOKKOS_INLINE_FUNCTION void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a506878484e06d7bbe61fb1f54ed6a3f9">init</a> (const <a class="el" href="namespaceMC.html#a7e53098724df8c06b90824f1567f6bc5">MC::pool_type</a> &amp;random_pool, std::size_t idx, const <a class="el" href="#ac59ab21157fb7e88e7c5144414ec383c">SelfParticle</a> &amp;arr, const <a class="el" href="#a1f5e7c6ac13e876b27b62729e1632027">Config</a> &amp;synchro)</td></tr>
 <tr class="memitem:a60e5d75f1c8fd213f3f6b722cf7e7b22" id="r_a60e5d75f1c8fd213f3f6b722cf7e7b22"><td class="memItemLeft" align="right" valign="top">static KOKKOS_INLINE_FUNCTION double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60e5d75f1c8fd213f3f6b722cf7e7b22">mass</a> (std::size_t idx, const <a class="el" href="#ac59ab21157fb7e88e7c5144414ec383c">SelfParticle</a> &amp;arr)</td></tr>
 <tr class="memitem:a523bc3ae772a16454faa0b2d015447b4" id="r_a523bc3ae772a16454faa0b2d015447b4"><td class="memItemLeft" align="right" valign="top">static KOKKOS_INLINE_FUNCTION <a class="el" href="namespaceMC.html#a69467f7d54b0dcb1a4e176fe425ffb7b">MC::Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a523bc3ae772a16454faa0b2d015447b4">update</a> (const <a class="el" href="namespaceMC.html#a7e53098724df8c06b90824f1567f6bc5">MC::pool_type</a> &amp;random_pool, <a class="el" href="#a67330ad6d4003a24161c69e498b9261e">FloatType</a> d_t, std::size_t idx, const <a class="el" href="#ac59ab21157fb7e88e7c5144414ec383c">SelfParticle</a> &amp;arr, const <a class="el" href="#a3ed74bdad017e678cfae9548bdfe3042">SelfContribs</a> &amp;arr_contribs, const std::size_t position_index, const <a class="el" href="namespaceMC.html#aa5a6942718ba877c62a9f91b87915901">MC::LocalConcentration</a> &amp;c)</td></tr>
 <tr class="memitem:ad058b6072badb055b9788ec1fdeee11b" id="r_ad058b6072badb055b9788ec1fdeee11b"><td class="memItemLeft" align="right" valign="top">static KOKKOS_INLINE_FUNCTION void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad058b6072badb055b9788ec1fdeee11b">division</a> (const <a class="el" href="namespaceMC.html#a7e53098724df8c06b90824f1567f6bc5">MC::pool_type</a> &amp;random_pool, std::size_t idx, std::size_t idx2, const <a class="el" href="#ac59ab21157fb7e88e7c5144414ec383c">SelfParticle</a> &amp;arr, const <a class="el" href="#ac59ab21157fb7e88e7c5144414ec383c">SelfParticle</a> &amp;buffer_arr)</td></tr>
@@ -127,7 +129,6 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a4dfb0798cd514c20dcff71b706417322"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell diameter (m)  <br /></td></tr>
 <tr class="memitem:a9c62a7fdf69658dcf7af6c512146c3ee" id="r_a9c62a7fdf69658dcf7af6c512146c3ee"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT <a class="el" href="#a67330ad6d4003a24161c69e498b9261e">FloatType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c62a7fdf69658dcf7af6c512146c3ee">lin_density</a></td></tr>
 <tr class="memdesc:a9c62a7fdf69658dcf7af6c512146c3ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linear density of the biomass (kg/m), calculated from cell diameter.  <br /></td></tr>
-<tr class="memitem:a1f78d22c4115c96d067d36f464faf82a" id="r_a1f78d22c4115c96d067d36f464faf82a"><td class="memItemLeft" align="right" valign="top">MODEL_CONSTANT auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f78d22c4115c96d067d36f464faf82a">initial_length_dist</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
@@ -138,17 +139,18 @@ Static Public Attributes</h2></td></tr>
 <div class="textblock"><p>Simplified <a class="el" href="structModels_1_1Monod.html" title="Simplified Monod model for glucose consumption and biomass growth.">Monod</a> model for glucose consumption and biomass growth. </p>
 <p>This model links glucose consumption and biomass growth using the <a class="el" href="structModels_1_1Monod.html" title="Simplified Monod model for glucose consumption and biomass growth.">Monod</a> equation. It models biomass growth through cell elongation for rod-shaped strains, and cell division is assumed to be deterministic. The primary purpose of this model is for validation and to demonstrate how the framework operates without requiring the typical formation. Instead, it focuses on the core dynamics of glucose consumption and biomass growth through the <a class="el" href="structModels_1_1Monod.html" title="Simplified Monod model for glucose consumption and biomass growth.">Monod</a> law. </p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
-<a id="a9eeedc4a1a785084c7e3d2f6bd023aa2" name="a9eeedc4a1a785084c7e3d2f6bd023aa2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9eeedc4a1a785084c7e3d2f6bd023aa2">&#9670;&#160;</a></span>Config</h2>
+<a id="a1f5e7c6ac13e876b27b62729e1632027" name="a1f5e7c6ac13e876b27b62729e1632027"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f5e7c6ac13e876b27b62729e1632027">&#9670;&#160;</a></span>Config</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#a9eeedc4a1a785084c7e3d2f6bd023aa2">Models::Monod::Config</a> = std::nullopt_t</td>
+          <td class="memname">using <a class="el" href="#a1f5e7c6ac13e876b27b62729e1632027">Models::Monod::Config</a> = <a class="el" href="#a67330ad6d4003a24161c69e498b9261e">FloatType</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Initial population, read on the host by <a class="el" href="#af2f615beb8de11177c301b1812294fdd" title="Host side, see Config. Defined in config_loader.cpp.">get_config()</a> (BIOMC_MONOD_SYNCHRO): 1 synchronous, 0 asynchronous, </p>
 
 </div>
 </div>
@@ -187,7 +189,7 @@ Static Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#a3ed74bdad017e678cfae9548bdfe3042">Models::Monod::SelfContribs</a> = <a class="el" href="namespaceMC.html#ac403e8ebe307314885107e70feb4d341">MC::ParticlesContribs</a>&lt;<a class="el" href="#aac801338fb89add6eabf1296457a4306">Self::n_c</a>, <a class="el" href="#a67330ad6d4003a24161c69e498b9261e">Self::FloatType</a>&gt;</td>
+          <td class="memname">using <a class="el" href="#a3ed74bdad017e678cfae9548bdfe3042">Models::Monod::SelfContribs</a> = <a class="el" href="namespaceMC.html#ab8cbff29d3acab94bc40618504011859">MC::ParticlesContribs</a>&lt;<a class="el" href="#aac801338fb89add6eabf1296457a4306">Self::n_c</a>, <a class="el" href="#a67330ad6d4003a24161c69e498b9261e">Self::FloatType</a>&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -310,6 +312,42 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="af2f615beb8de11177c301b1812294fdd" name="af2f615beb8de11177c301b1812294fdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2f615beb8de11177c301b1812294fdd">&#9670;&#160;</a></span>get_config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a1f5e7c6ac13e876b27b62729e1632027">Monod::Config</a> Models::Monod::get_config </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structExecInfo.html">ExecInfo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>info</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Host side, see <a class="el" href="#a1f5e7c6ac13e876b27b62729e1632027">Config</a>. Defined in config_loader.cpp. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structModels_1_1Monod_af2f615beb8de11177c301b1812294fdd_cgraph.svg" width="532" height="50"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="a70c501fc51cc9027e596c20e79359b0d" name="a70c501fc51cc9027e596c20e79359b0d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a70c501fc51cc9027e596c20e79359b0d">&#9670;&#160;</a></span>get_number()</h2>
 
@@ -335,8 +373,8 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a7c0700ad4d397ba5663b3eb36c488e9a" name="a7c0700ad4d397ba5663b3eb36c488e9a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7c0700ad4d397ba5663b3eb36c488e9a">&#9670;&#160;</a></span>init()</h2>
+<a id="a506878484e06d7bbe61fb1f54ed6a3f9" name="a506878484e06d7bbe61fb1f54ed6a3f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a506878484e06d7bbe61fb1f54ed6a3f9">&#9670;&#160;</a></span>init()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -357,7 +395,12 @@ Static Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="#ac59ab21157fb7e88e7c5144414ec383c">SelfParticle</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>arr</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="#ac59ab21157fb7e88e7c5144414ec383c">SelfParticle</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>arr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#a1f5e7c6ac13e876b27b62729e1632027">Config</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>synchro</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -369,7 +412,7 @@ Static Public Attributes</h2></td></tr>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structModels_1_1Monod_a7c0700ad4d397ba5663b3eb36c488e9a_cgraph.svg" width="395" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structModels_1_1Monod_a506878484e06d7bbe61fb1f54ed6a3f9_cgraph.svg" width="395" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -400,11 +443,6 @@ Here is the call graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structModels_1_1Monod_a60e5d75f1c8fd213f3f6b722cf7e7b22_icgraph.svg" width="367" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
 
 </div>
 </div>
@@ -512,7 +550,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structModels_1_1Monod_a523bc3ae772a16454faa0b2d015447b4_cgraph.svg" width="367" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structModels_1_1Monod_a523bc3ae772a16454faa0b2d015447b4_cgraph.svg" width="347" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -532,25 +570,6 @@ Here is the call graph for this function:</div>
 
 <p>Cell diameter (m) </p>
 
-</div>
-</div>
-<a id="a1f78d22c4115c96d067d36f464faf82a" name="a1f78d22c4115c96d067d36f464faf82a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1f78d22c4115c96d067d36f464faf82a">&#9670;&#160;</a></span>initial_length_dist</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">MODEL_CONSTANT auto Models::Monod::initial_length_dist</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line">= <a class="code hl_struct" href="structMC_1_1Distributions_1_1TruncatedNormal.html">MC::Distributions::TruncatedNormal&lt;FloatType&gt;</a>(</div>
-<div class="line">            <a class="code hl_variable" href="#aa8186ac19484f299b899af62137fa2b8">l_max_m</a> * 0.75, <a class="code hl_variable" href="#aa8186ac19484f299b899af62137fa2b8">l_max_m</a> * 0.75 / 4, <a class="code hl_variable" href="#a85e20b2bfcb94a5c8f5a438897137c6c">l_min_m</a>, <a class="code hl_variable" href="#aa8186ac19484f299b899af62137fa2b8">l_max_m</a>)</div>
-<div class="ttc" id="astructMC_1_1Distributions_1_1TruncatedNormal_html"><div class="ttname"><a href="structMC_1_1Distributions_1_1TruncatedNormal.html">MC::Distributions::TruncatedNormal</a></div><div class="ttdoc">Represents a TruncatedNormal (Gaussian) probability distribution.</div><div class="ttdef"><b>Definition</b> prng_extension.hpp:354</div></div>
-<div class="ttc" id="astructModels_1_1Monod_html_a85e20b2bfcb94a5c8f5a438897137c6c"><div class="ttname"><a href="#a85e20b2bfcb94a5c8f5a438897137c6c">Models::Monod::l_min_m</a></div><div class="ttdeci">MODEL_CONSTANT FloatType l_min_m</div><div class="ttdoc">Minimum cell length (m), half of maximum length.</div><div class="ttdef"><b>Definition</b> monod.hpp:72</div></div>
-<div class="ttc" id="astructModels_1_1Monod_html_aa8186ac19484f299b899af62137fa2b8"><div class="ttname"><a href="#aa8186ac19484f299b899af62137fa2b8">Models::Monod::l_max_m</a></div><div class="ttdeci">MODEL_CONSTANT FloatType l_max_m</div><div class="ttdoc">Maximum cell length (m)</div><div class="ttdef"><b>Definition</b> monod.hpp:71</div></div>
-</div><!-- fragment -->
 </div>
 </div>
 <a id="ac89cc197b9f909938aa36f7cedf69ea5" name="ac89cc197b9f909938aa36f7cedf69ea5"></a>
@@ -615,8 +634,8 @@ Here is the call graph for this function:</div>
 <b>Initial value:</b><div class="fragment"><div class="line">=</div>
 <div class="line">        <a class="code hl_function" href="namespaceModels.html#ae070357c43b64436202145d812e1e05c">c_linear_density</a>(<span class="keyword">static_cast&lt;</span><a class="code hl_typedef" href="#a67330ad6d4003a24161c69e498b9261e">FloatType</a><span class="keyword">&gt;</span>(1000), <a class="code hl_variable" href="#a4dfb0798cd514c20dcff71b706417322">d_m</a>)</div>
 <div class="ttc" id="anamespaceModels_html_ae070357c43b64436202145d812e1e05c"><div class="ttname"><a href="namespaceModels.html#ae070357c43b64436202145d812e1e05c">Models::c_linear_density</a></div><div class="ttdeci">KOKKOS_INLINE_FUNCTION consteval F c_linear_density(F rho, F d)</div><div class="ttdef"><b>Definition</b> utils.hpp:96</div></div>
-<div class="ttc" id="astructModels_1_1Monod_html_a4dfb0798cd514c20dcff71b706417322"><div class="ttname"><a href="#a4dfb0798cd514c20dcff71b706417322">Models::Monod::d_m</a></div><div class="ttdeci">MODEL_CONSTANT FloatType d_m</div><div class="ttdoc">Cell diameter (m)</div><div class="ttdef"><b>Definition</b> monod.hpp:74</div></div>
-<div class="ttc" id="astructModels_1_1Monod_html_a67330ad6d4003a24161c69e498b9261e"><div class="ttname"><a href="#a67330ad6d4003a24161c69e498b9261e">Models::Monod::FloatType</a></div><div class="ttdeci">float FloatType</div><div class="ttdef"><b>Definition</b> monod.hpp:55</div></div>
+<div class="ttc" id="astructModels_1_1Monod_html_a4dfb0798cd514c20dcff71b706417322"><div class="ttname"><a href="#a4dfb0798cd514c20dcff71b706417322">Models::Monod::d_m</a></div><div class="ttdeci">MODEL_CONSTANT FloatType d_m</div><div class="ttdoc">Cell diameter (m)</div><div class="ttdef"><b>Definition</b> monod.hpp:77</div></div>
+<div class="ttc" id="astructModels_1_1Monod_html_a67330ad6d4003a24161c69e498b9261e"><div class="ttname"><a href="#a67330ad6d4003a24161c69e498b9261e">Models::Monod::FloatType</a></div><div class="ttdeci">float FloatType</div><div class="ttdef"><b>Definition</b> monod.hpp:56</div></div>
 </div><!-- fragment -->
 <p>Linear density of the biomass (kg/m), calculated from cell diameter. </p>
 
@@ -729,8 +748,9 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
-<hr/>The documentation for this struct was generated from the following file:<ul>
+<hr/>The documentation for this struct was generated from the following files:<ul>
 <li>apps/libs/models/public/models/<a class="el" href="monod_8hpp_source.html">monod.hpp</a></li>
+<li>apps/libs/models/src/<b>config_loader.cpp</b></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

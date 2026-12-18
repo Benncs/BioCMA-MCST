@@ -103,6 +103,7 @@ var hierarchy =
     [ "PythonWrap::PimpModel", "classPythonWrap_1_1PimpModel.html", null ],
     [ "Simulation::Probes< buffer_size >", "classSimulation_1_1Probes.html", null ],
     [ "IO::ProgressBar", "classIO_1_1ProgressBar.html", null ],
+    [ "Simulation::Feed::Pulse", "structSimulation_1_1Feed_1_1Pulse.html", null ],
     [ "MC::ReactorDomain", "classMC_1_1ReactorDomain.html", null ],
     [ "IO::RedirectHandle", "classIO_1_1RedirectHandle.html", null ],
     [ "Kokkos::reduction_identity< Simulation::KernelInline::MoveLeaveTally >", "structKokkos_1_1reduction__identity_3_01Simulation_1_1KernelInline_1_1MoveLeaveTally_01_4.html", null ],

@@ -96,6 +96,7 @@ var annotated_dup =
         [ "FeedFactory", "structSimulation_1_1Feed_1_1FeedFactory.html", "structSimulation_1_1Feed_1_1FeedFactory" ],
         [ "FeedValue", "structSimulation_1_1Feed_1_1FeedValue.html", "structSimulation_1_1Feed_1_1FeedValue" ],
         [ "Linear", "structSimulation_1_1Feed_1_1Linear.html", "structSimulation_1_1Feed_1_1Linear" ],
+        [ "Pulse", "structSimulation_1_1Feed_1_1Pulse.html", "structSimulation_1_1Feed_1_1Pulse" ],
         [ "SimulationFeed", "classSimulation_1_1Feed_1_1SimulationFeed.html", "classSimulation_1_1Feed_1_1SimulationFeed" ]
       ] ],
       [ "KernelInline", "namespaceSimulation_1_1KernelInline.html", [

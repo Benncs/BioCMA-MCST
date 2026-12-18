@@ -46,5 +46,6 @@ var namespaceModels =
     [ "min_var", "namespaceModels.html#a762c1e1dcf75381362aabbef1c4f79a7", null ],
     [ "min_var", "namespaceModels.html#aeb5cecf73dd99777ef0554d1b129252e", null ],
     [ "monod_batch", "namespaceModels.html#ae8d627f7bf034251ceea1f43d075344e", null ],
+    [ "r_inhl", "namespaceModels.html#ae94d182c4699af45ea183cda9922d4e2", null ],
     [ "tau_division_proba", "namespaceModels.html#af990d8f8c467e200680a53e35c3327a6", null ]
 ];

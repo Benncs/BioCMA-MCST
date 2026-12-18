@@ -26,6 +26,5 @@ var namespaceCore =
     [ "load", "namespaceCore.html#a3c0aea9cf6b202a7db4e14c993c43396", null ],
     [ "operator<<", "namespaceCore.html#a557be83a6ebe2681db77cbf4726f2c35", null ],
     [ "runtime_init", "namespaceCore.html#ae86a8a5e09a74787e58f4fc476788413", null ],
-    [ "write_matrix", "namespaceCore.html#af8d036da4f20fb488d3a3e0f0e58a1c0", null ],
-    [ "write_matrix_u64", "namespaceCore.html#a6ed0e89dc34018541bce23c1f22187fe", null ]
+    [ "write_matrix", "namespaceCore.html#af8d036da4f20fb488d3a3e0f0e58a1c0", null ]
 ];
