@@ -1,8 +1,8 @@
-#include <api/api.hpp>
-#include <optional>
-
 #include "common_test.hpp"
 #include "core/simulation_parameters.hpp"
+#include <api/api.hpp>
+#include <iostream>
+#include <optional>
 
 #define INIT Api::SimulationInstance::init(argc, argv);
 
