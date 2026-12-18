@@ -53,10 +53,6 @@ jobs:
 
       - uses: actions/checkout@v1  
       
-      - name: Clone RMCTool
-        run: |
-          git clone --branch v1.3 https://${{ secrets.RCMTTOKEN }}@github.com/Benncs/rcmtool.git subprojects/rcmtool
-
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v2
 
