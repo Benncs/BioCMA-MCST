@@ -629,7 +629,7 @@ namespace Simulation::KernelInline
           auto time = current_time - p_times(idx, 0);
           using mem_space = ComputeSpace::memory_space;
           // DO this betore age is reset to 0
-          const auto _ = probes.set<mem_space>(time);
+          (void)probes.set<mem_space>(time);
         }
 
         p_times(idx, 0) = current_time;

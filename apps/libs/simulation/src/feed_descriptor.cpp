@@ -5,6 +5,7 @@
 #include <optional>
 #include <simulation/feed_descriptor.hpp>
 #include <simulation/simulation_exception.hpp>
+#include <span>
 #include <variant>
 #define CHECK_TYPE_VARIANT(__variant_arg__, __ref__type)                       \
   std::is_same_v<std::decay_t<decltype(__variant_arg__)>, __ref__type>

@@ -329,8 +329,6 @@ namespace Models
     MODEL_CONSTANT auto l_dist = MC::Distributions::TruncatedNormal<FloatType>(
         l_max_m * 0.75, l_max_m / 10., 0.7 * l_min_m, l_max_m * 1.3);
 
-    static FloatType r_inhl;
-
     /// Host side, see Config. Defined in config_loader.cpp
     static Config get_config(const ExecInfo& info, std::size_t n);
 
@@ -425,6 +423,7 @@ namespace Models
                   const FloatType length,
                   const FloatType d_t)
   {
+    (void)a_max;
     // const FloatType phi_s_max_p = a_max * lin_density * inv_y_x_go;
     const FloatType phi_o2_max_p = f_o2_max * y_o2_go * phi_s_max_pg;
     // const FloatType phi_ac_max_p = f_ac_max * phi_s_max_p;

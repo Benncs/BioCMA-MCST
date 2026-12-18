@@ -250,10 +250,10 @@ template <ModelType M> struct ContributionFunctor
             Kokkos::parallel_for(Kokkos::ThreadVectorRange(team, 0, M::n_c),
                                  [&](const int i)
                                  {
-                                   const int j
-                                       = (i + first_species < M::n_c)
-                                             ? i + first_species
-                                             : i + first_species - M::n_c;
+                                   const int mnc = M::n_c;
+                                   const int j = (i + first_species < mnc)
+                                                     ? i + first_species
+                                                     : i + first_species - mnc;
                                    access(j, pos)
                                        += weight * contribs(flat_index, j);
                                  });

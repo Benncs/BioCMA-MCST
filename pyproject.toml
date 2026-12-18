@@ -14,7 +14,7 @@ setup = [
 
 [project]
 name = 'biomc'
-version = '1.4.3'
+version = '1.4.4'
 description = 'Monte-Carlo simulation'
 readme = 'README.md'
 requires-python = '>=3.10'

@@ -54,3 +54,12 @@ test('test_model_sppecies_name', test_model_sppecies_name, timeout: -1)
 # t2 = executable('test_rng_long', 'test_rng_long.cpp',dependencies:[mc_dependency])
 # test('test_rng_long',t2,timeout: -1)
 # endif
+
+
+test_team_strategy = executable(
+    'test_team_strategy',
+    'test_team_strategy.cpp',
+    dependencies: [mc_dependency],
+    cpp_args: arg,
+)
+test('test_team_strategy', test_team_strategy, timeout: -1)
